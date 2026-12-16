@@ -2,6 +2,8 @@
 
 Lean 4 formalization of the seven main results of *Turing Completeness and Characterizing P with Chain of Continuous Thought Softmax Transformers* by Peng Yin and Xiao-Shan Gao.
 
+**Version note.** This formalization incorporates minor revisions to the bounds on numerical precision and the number of feedback steps reported in the arXiv version. These revisions do not affect the main conclusions.
+
 [**Read the formal statements**](Paper/StatementAudit142.lean) · [**Inspect the axiom reports**](checks/StatementAudit142.log#L157-L163) · [**Download the source release**](https://github.com/yinp26320-netizen/CoconutLean/releases/tag/v1.0.0)
 
 ## Paper to Lean
