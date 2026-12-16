@@ -1,0 +1,8 @@
+/.lake/
+/replay-runs/
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.olean.private
+*.olean.server

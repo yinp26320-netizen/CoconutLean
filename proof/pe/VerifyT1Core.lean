@@ -1,0 +1,4 @@
+import PET1StandardRun
+#check CoconutDecember.PET1StandardRun.RationalRun.theorem1_standard_simulation
+#print axioms CoconutDecember.PET1StandardRun.RationalRun.theorem1_standard_simulation
+#print axioms CoconutDecember.PET1StandardRun.RationalRun.rationalRun_firstAccept_iff

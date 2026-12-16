@@ -1,0 +1,42 @@
+uniform (spec NoPEInstalledFamily145.pair 2 0)
+  (installed_implementation 2 0
+    (of_decide_eq_true
+      (id
+        (Eq.refl
+          true)))) : ∃ c,
+  ∀ (eps : ℚ),
+    0 < eps →
+      ∃ A,
+        A.eps = eps ∧
+          A.rate = c.growth eps ∧
+            A.G = c.depth eps ∧
+              G6DecoderSize.widthFactor A.R.d 206 = c.physical ∧
+                (∀ (q m : ℕ), A.D q m = c.actual eps q m) ∧
+                  (∀ (q m : ℕ), 1 ≤ q → A.D q m ≤ c.upper eps q m) ∧
+                    ∃ a₁, ∀ (S : NoPERecognition145.Source), ∃ w B next, A.Result S next B a₁
+raw_result (spec NoPEInstalledFamily145.pair 2 0)
+  (installed_implementation 2 0
+    (of_decide_eq_true
+      (id
+        (Eq.refl
+          true)))) : ∀ (eps : ℚ),
+  0 < eps →
+    ∃ A,
+      A.eps = eps ∧
+        ∃ a₁,
+          ∀ (R : NoPERecognition145.Raw),
+            ∃ S w B next,
+              S.q = R.q + 1 ∧
+                S.m = R.m + 2 ∧
+                  MachineCircuit.branches S.q S.m = (R.q + 1) * (R.m + 3) ^ 2 ∧
+                    A.D S.q S.m ≤ (spec NoPEInstalledFamily145.pair 2 0).prices.upper eps (R.q + 1) (R.m + 2) ∧
+                      A.Result S next B a₁ ∧
+                        ∃ f,
+                          (∀ (x : NoPERecognition145.Word) (t : ℕ), S.tape x t = f.config (R.tape x t)) ∧
+                            (∀ (x : NoPERecognition145.Word) (t : ℕ),
+                                (S.config x t).state ∈ S.A ↔ (R.tape x t).state ∈ R.A) ∧
+                              ∀ (L : NoPERecognition145.Language) (u : ℕ → ℕ), S.Decides L u ↔ R.Decides L u
+'Coconut.NoPEInstalledFamily145.installed_implementation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coconut.NoPEFamily145.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coconut.NoPEFamily145.raw_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coconut.T7StandardFirst.theorem7_nope' depends on axioms: [propext, Classical.choice, Quot.sound]

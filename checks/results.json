@@ -1,0 +1,107 @@
+{
+  "lean": "Lean (version 4.33.0-rc1, x86_64-w64-windows-gnu, commit 62eed1db4d67327ec8120be05f1a1b0847d74561, Release)",
+  "flags": [
+    "-j1",
+    "-s",
+    "131072",
+    "--trust=0",
+    "-DwarningAsError=true",
+    "-DElab.async=false"
+  ],
+  "runs": {
+    "VerifyNoPEFinal": {
+      "source_sha256": "f180d65b2f1540d0a2ec72078f86f3fd424ef6408e3227524da804f244a2dc40",
+      "log_sha256": "7ee8910499885875cd65bf89745e6f1d4b912f30cd46a3d81c0593423dce470f",
+      "exit": 0,
+      "reports": 4,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "VerifyNoPEUnified433": {
+      "source_sha256": "51c049f8b343dce10f7f7ffd2cb44a65a8baec20a9750a518f71c71684a6a6ab",
+      "log_sha256": "4f1430f4d8507b67c6952e11a83e5e9fe5217182f71092330972de07a72fb9cf",
+      "exit": 0,
+      "reports": 39,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "VerifyMainPE": {
+      "source_sha256": "f0a22a130fa6554adf176ba121b4ddbe7b7c6873ea4575fa3ab739c732f79004",
+      "log_sha256": "9f553dd5fb03b7c82ec531704ad8b94bb2970b87332e90b07bd783123427a000",
+      "exit": 0,
+      "reports": 9,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "FirstLogRun": {
+      "source_sha256": "25487b2c97783a95268513eb73a0d5580a1fc9fac9a1a9f9bd60fbc7b7cf27e6",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "reports": 0,
+      "axioms": []
+    },
+    "FirstLogGeometric": {
+      "source_sha256": "2cccc8a0e0171aa7b27cf9a21d07b1c8472cd20eb74bcdc96cfe9bea04235686",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "reports": 0,
+      "axioms": []
+    },
+    "FirstLogLower": {
+      "source_sha256": "aa3c645343b19f3556597c7cd4c8de3193a15e930dba52626f945b7b479cf1e8",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "reports": 0,
+      "axioms": []
+    },
+    "FirstLogNoPE": {
+      "source_sha256": "457df64854913c7236b0fa1277a7b84784bde7ae38ace0a12d111fd421baf434",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "reports": 0,
+      "axioms": []
+    },
+    "FirstBetaLower": {
+      "source_sha256": "04824b3b614b0c700006fd7e7418aa565a45a0fd255d622dbf4e3939a1ae0608",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "reports": 0,
+      "axioms": []
+    },
+    "RecheckJKL": {
+      "source_sha256": "f9511d5581fd8d97d102f4ea7d54be8ba7bfcceb417c8a2f46c0610ca707afbc",
+      "log_sha256": "67def363e3050546f684113f10503260f11b3edec7ebfff60e6f2886867bd233",
+      "exit": 0,
+      "reports": 130,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StatementAudit142": {
+      "source_sha256": "7af486b771dd2c670deb0a946e5cf4bf2c21f035c8d7d73d3ce22f2294abc297",
+      "log_sha256": "05ce77c00d8b7cb11905afacc3d5688f1a72a1fa590955511f550d6d9303797a",
+      "exit": 0,
+      "reports": 7,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "modules_index_sha256": "f03ed1c8c177520ccd27bd91a64b04785addb4100ac6ca48dfa3bba19c938b19",
+  "manuscript_sha256": "503aba59acaa28737e9382b2c70c90fd8ae0447de4bf005167425e10c607c372",
+  "mode": "Entry-point recheck with previously compiled dependencies",
+  "mathlib": "9c0c555bde5a8277cd36dc4dc6dfe2a5a77a2b11"
+}

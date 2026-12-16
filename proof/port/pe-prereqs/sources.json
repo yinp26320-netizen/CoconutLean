@@ -1,0 +1,18 @@
+{
+  "pldr": "238552e044b33bbd172a08bb72f36285225e969b",
+  "mathlib": "9c0c555bde5a8277cd36dc4dc6dfe2a5a77a2b11",
+  "source_and_narrow_import_copy_sha256": {
+    "Softmax": [
+      "de6b8b7fe1edb8fd1a27bdf42ce345804a95e1c738300cd85444099243527967",
+      "ab5b72eb56157c022112db23ebb3d7fb943daaea2036a23926f80fedf10835c5"
+    ],
+    "LayerNorm": [
+      "42dd490bb5cf2a0d49a8cef1d91ffdc28162f4c265ca0af109e37fcb9f267e6b",
+      "872ac0d929144e970804a6f83ca82b82562a4c5b29db21355efe64328fe1e2eb"
+    ]
+  },
+  "release_files_with_change_notice_sha256": {
+    "LayerNorm": "d4fae1014ad506406d4457d929ea174aa4f6f7cd5572bada64d744bb743e05ae",
+    "Softmax": "5a93ff8d4a5c70f4259ceafc4d1cf92fce4cca70eebf1fb13ec940c73a45c073"
+  }
+}

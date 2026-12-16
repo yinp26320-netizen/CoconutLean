@@ -1,0 +1,4 @@
+import PET7FirstEOS
+#check CoconutDecember.PET7FirstEOS.first_positive_eos
+#print axioms CoconutDecember.PET7FirstEOS.first_positive_eos
+#print axioms CoconutDecember.PET7FirstEOS.acceptsAt_iff_FIRST

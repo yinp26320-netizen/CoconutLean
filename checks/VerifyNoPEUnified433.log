@@ -1,0 +1,101 @@
+CoconutDecember.NoPEUnified433.same_installed_table (eps : ℚ) (he : 0 < eps) :
+  ∃ A, A.eps = eps ∧ ∃ a₁, ∀ (S : NoPERecognition145.Source), ∃ w B next, Joined A S next B a₁
+CoconutDecember.NoPEUnified433.canonical_deployment (eps : ℚ) (he : 0 < eps) : NoPERawTiming.RawDeployment eps
+CoconutDecember.NoPEUnified433.same_installed_raw_table (eps : ℚ) (he : 0 < eps) :
+  ∃ A,
+    A.eps = eps ∧
+      ∃ a₁,
+        ∀ (R : NoPERecognition145.Raw),
+          ∃ S w B next,
+            S.q = R.q + 1 ∧
+              S.m = R.m + 2 ∧
+                Joined A S next B a₁ ∧
+                  TapeReplay A S next ∧ ∃ f, ∀ (x : NoPERecognition145.Word) (t : ℕ), S.tape x t = f.config (R.tape x t)
+CoconutDecember.NoPEUnified433.concrete_forward_unbounded (eps : ℚ) (he : 0 < eps) (L : List Bool → Prop)
+  (re : REPred L) : T6NoPEEffectiveWindow.NoDeadlineNoPE eps L
+CoconutDecember.NoPEUnified433.noDeadlineNoPE_eq_RE (eps : ℚ) (he : 0 < eps) :
+  T6NoPEEffectiveWindow.NoDeadlineNoPE eps = fun L => REPred L
+CoconutDecember.NoPEUnified433.theorem4_forward (eps : ℚ) (he : 0 < eps) (t : Polynomial ℝ)
+  (ht : PET2Polytime.PositiveTail (PET2Polytime.realTime t)) (L : Lang)
+  (time : PET2Polytime.Time1 (PET2Polytime.realTime t) L) :
+  T5UniformSingleTape.NoPE eps (T5UniformSingleTape.augmented (PET2Polytime.realTime t)) L
+CoconutDecember.NoPEUnified433.theorem4_inclusions (eps : ℚ) (he : 0 < eps) (t : Polynomial ℝ)
+  (ht : PET2Polytime.PositiveTail (PET2Polytime.realTime t)) (L : Lang) :
+  (PET2Polytime.Time1 (PET2Polytime.realTime t) L →
+      T5UniformSingleTape.NoPE eps (T5UniformSingleTape.augmented (PET2Polytime.realTime t)) L) ∧
+    (T5UniformSingleTape.NoPE eps (T5UniformSingleTape.augmented (PET2Polytime.realTime t)) L →
+      PET2Polytime.Time1 (fun n => T5UniformSingleTape.augmented (PET2Polytime.realTime t) n ^ 16) L)
+CoconutDecember.NoPEUnified433.nopePoly_eq_P (eps : ℚ) (he : 0 < eps) :
+  T5UniformSingleTape.NoPEPoly eps = PET2Polytime.P
+CoconutDecember.PET1T2PaperSimulation.language_iff (eps : ℚ) (he : 0 < eps) (L : PET2Polytime.Language) :
+  REPred L ↔ ∃ d l net D, PET1T2PaperSimulation.PaperDecoder D ∧ D.eps = eps ∧ D.Recognizes L
+CoconutDecember.PaperWindowClosure.theorem2_inclusions (eps : ℚ) (he : 0 < eps) (p : Polynomial ℝ)
+  (hp : PET2Polytime.PositiveTail (PET2Polytime.realTime p)) (L : PET2Polytime.Language) :
+  (PET2Polytime.Time1 (PET2Polytime.realTime p) L → PET1T2PaperSimulation.PaperGeom eps (PET2Polytime.realTime p) L) ∧
+    (PET1T2PaperSimulation.PaperGeom eps (PET2Polytime.realTime p) L →
+      PET2Polytime.Time1 (PET2Polytime.singleTime (PET2Polytime.realTime p)) L)
+CoconutDecember.PaperWindowClosure.theorem5_timed {eps : ℚ} {d l : ℕ} {net : Fin l → I4.LayerWeights d}
+  (cfg : PEJ5WindowMachineTime.Recognizer net) (ok : T5UniformSingleTape.Admissible cfg eps) :
+  ∃ R c,
+    T5UniformSingleTape.BitRuns cfg R c ∧
+      T5UniformSingleTape.EighthRuns cfg R (T5UniformSingleTape.eighthFactor cfg.a c) ∧
+        ∃ q k M b,
+          PET2Polytime.WellFormed M ∧
+            ∀ (w : List Bool) (H : ℕ),
+              ∃ m ≤ b * ((w.length + 2) ^ PEJ5WindowMachineTime.Schedule145.exponent cfg.encoding + H) ^ 16,
+                T5UniformSingleTape.CleanHalt M (T5UniformSingleTape.pairWord w H) m
+                    (T5UniformSingleTape.windowBit cfg w H) ∧
+                  (T5UniformSingleTape.windowBit cfg w H = true ↔ ∃ s ≤ H, T5UniformSingleTape.Observed cfg w s)
+CoconutDecember.PET7FirstEOS.acceptsAt_iff_FIRST {ε : ℚ} (he : 0 < ε) (w : List Bool) (s : ℕ) :
+  PET7FirstEOS.acceptsAt ε w s = true ↔ PET7FirstEOS.FIRST w
+Coconut.T7StandardFirst.theorem7_nope (eps : ℚ) (he : 0 < eps) :
+  (∃ a, ∃ (ha : 0 < a), T7StandardFirst.Upper (T7StandardFirst.witness { eps := eps, pos := he } a ha)) ∧
+    ∀ {κ : Type} [inst : Fintype κ] [inst_1 : Nonempty κ] (M : T7StandardFirst.Model κ eps) (D : Option (ℕ → ℕ)),
+      M.Recognizes D → T7StandardFirst.Lower M D
+'Coconut.F4SameRunRecordConsumer.NativeReturnGate.Relocated.Settle.binary_delivery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Coconut.F6PhysicalDecodeEntry.Binary.binary_chain_reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coconut.T3RawSource.raw_machine_of_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.NoPESourceEquivalence.time1_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.NoPESourceEquivalence.p_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coconut.NoPEInstalledFamily145.installed_implementation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coconut.NoPEFamily145.raw_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coconut.NoPEUnified145.actual_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coconut.G5BudgetQuarter.installed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.NoPEExactObservation.exact_observations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.NoPEStoredTape.of_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.NoPEUnified433.stored_of_joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.NoPERawTiming.exact_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.NoPEUnified433.canonical_deployment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.NoPEUnified433.join_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.NoPEUnified433.same_installed_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.NoPEUnified433.same_installed_raw_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.NoPEUnified433.concrete_forward_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.NoPEUnified433.noDeadlineNoPE_eq_RE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.NoPEUnified433.theorem4_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.NoPEUnified433.theorem4_inclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.T3T5NoPEStandardBridge.same_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.T3T5NoPEStandardBridge.dual_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.T3T5NoPEStandardBridge.windowBit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.NoPEUnified433.concrete_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.NoPEUnified433.nopePoly_eq_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.T6NoPEEffectiveWindow.nope_subset_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.PaperWindowClosure.nopePoly_subset_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.PET1StandardRun.RationalRun.theorem1_standard_simulation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CoconutDecember.PET1StandardRun.RationalRun.rationalRun_firstAccept_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CoconutDecember.PET1T2PaperSimulation.theorem1_standard_simulation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CoconutDecember.PET1T2PaperSimulation.language_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.PaperWindowClosure.theorem2_inclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.PaperWindowClosure.paperGeomPoly_eq_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.PaperWindowClosure.theorem5_timed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.PaperWindowClosure.theorem4_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.PET7FirstEOS.first_positive_eos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.PET7FirstEOS.acceptsAt_iff_FIRST' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coconut.T7StandardFirst.theorem7_nope' depends on axioms: [propext, Classical.choice, Quot.sound]

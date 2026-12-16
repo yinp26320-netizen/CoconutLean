@@ -1,0 +1,11 @@
+'CoconutDecember.PET1T2PaperSimulation.theorem1_standard_simulation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CoconutDecember.PET1T2PaperSimulation.language_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.PaperWindowClosure.theorem2_inclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.PaperWindowClosure.paperGeomPoly_eq_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.PaperWindowClosure.theorem5_timed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.PaperWindowClosure.theorem4_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.PaperWindowClosure.nopePoly_subset_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.PET7FirstEOS.first_positive_eos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.PET7FirstEOS.acceptsAt_iff_FIRST' depends on axioms: [propext, Classical.choice, Quot.sound]

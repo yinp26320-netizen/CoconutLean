@@ -1,0 +1,163 @@
+structure Coconut.NoPERecognition145.Raw : Type
+number of parameters: 0
+fields:
+  Coconut.NoPERecognition145.Raw.q : ℕ
+  Coconut.NoPERecognition145.Raw.m : ℕ
+  Coconut.NoPERecognition145.Raw.M : TapeMachine.Program self.q self.m
+  Coconut.NoPERecognition145.Raw.q₀ : Fin self.q
+  Coconut.NoPERecognition145.Raw.A : Finset (Fin self.q)
+  Coconut.NoPERecognition145.Raw.bit : Bool → Fin self.m
+  Coconut.NoPERecognition145.Raw.distinct : self.bit false ≠ self.bit true
+  Coconut.NoPERecognition145.Raw.blank : ∀ (b : Bool), self.M.blank ≠ self.bit b
+  Coconut.NoPERecognition145.Raw.absorbing : ∀ s ∈ self.A, ∀ (x : Fin self.m), self.M.delta s x = none
+constructor:
+  Coconut.NoPERecognition145.Raw.mk (q m : ℕ) (M : TapeMachine.Program q m) (q₀ : Fin q) (A : Finset (Fin q))
+    (bit : Bool → Fin m) (distinct : bit false ≠ bit true) (blank : ∀ (b : Bool), M.blank ≠ bit b)
+    (absorbing : ∀ s ∈ A, ∀ (x : Fin m), M.delta s x = none) : Raw
+def CoconutDecember.PET2Polytime.WellFormed : {q k : ℕ} → PEFixedMachine.Machine (Fin q) (Fin k) → Prop :=
+fun {q k} M => (∀ (b : Bool), M.bit b ≠ M.blank) ∧ ∀ s ∈ M.accepting, ∀ (a : Fin k), M.transition s a = none
+def CoconutDecember.StatementAudit142.Phases : {eps : ℚ} →
+  {S : Source} →
+    {p s : ℕ} → [Nonempty (Fin p ⊕ Fin p)] → NoPERecognition145.Installation eps S p s → ℝ → ℕ → ℕ → Raw → Prop :=
+fun {eps} {S} {p s} [Nonempty (Fin p ⊕ Fin p)] I μ a D R₀ =>
+  ∀ (w : List Bool),
+    have r := NoPEStandardWindowRun.run I.alphabet (I.modelAt μ) a (p + p) ⋯ w;
+    have y := fun j => T7FirstLower.Reached.liftVec (r.output (w.length + 1 + j));
+    have v := fun j => NoPEPostload145.read (y j) (I.layout.slot NoPEPostloadRoundedRun.A7.Slot.accept);
+    ∃ τ ≤ D * (w.length + 2) ^ 7 * Nat.clog 2 (w.length + 2) ^ 2,
+      (∀ j < τ, |v j| ≤ 1 / 16) ∧
+        ∀ (t : ℕ),
+          (∀ (C : Machine.Config S.q S.m), NoPERecognition145.Decodes I.layout (y (τ + t)) C ↔ C = S.config w t) ∧
+            ((R₀.tape w t).state ∉ R₀.A → v (τ + t) = 0) ∧ ((R₀.tape w t).state ∈ R₀.A → 1 / 4 ≤ v (τ + t))
+def CoconutDecember.December15Audit.PaperShape : {d l : ℕ} →
+  {net : Fin l → I4.LayerWeights d} → Recognizer net → ℚ → Prop :=
+fun {d l} {net} D eps =>
+  D.encoding = PEJ5WindowMachineTime.PositionalEncoding.none ∧
+    Admissible D eps ∧
+      0 < l ∧
+        (D.dmax = d ∨ ∃ j h, D.dmax = ((net j).heads h).valueDim) ∧
+          ∀ (j : Fin l),
+            (D.bias j).bO = 0 ∧
+              ∀ (h : Fin (net j).headCount),
+                0 < ((net j).heads h).qkDim ∧ ((net j).heads h).qkDim = ((net j).heads h).valueDim
+def CoconutDecember.T5UniformSingleTape.Admissible : {d l : ℕ} →
+  {net : Fin l → I4.LayerWeights d} → Recognizer net → ℚ → Prop :=
+fun {d l} {net} cfg eps =>
+  cfg.eps = eps ∧
+    0 < eps ∧
+      0 < cfg.a ∧
+        cfg.k0 = 1 ∧
+          cfg.Valid ∧
+            d ≤ cfg.dmax ∧
+              (∀ (j : Fin l) (h : Fin (net j).headCount), ((net j).heads h).qkDim ≤ cfg.dmax) ∧
+                ∀ (j : Fin l) (h : Fin (net j).headCount), ((net j).heads h).valueDim ≤ cfg.dmax
+def CoconutDecember.PEJ5WindowMachineTime.Recognizer.Valid : {d L : ℕ} →
+  {net : Fin L → I4.LayerWeights d} → Recognizer net → Prop :=
+fun {d L} {net} cfg =>
+  match cfg.encoding with
+  | PEJ5WindowMachineTime.PositionalEncoding.none => True
+  | PEJ5WindowMachineTime.PositionalEncoding.geometric B => 1 < B
+CoconutDecember.StatementAudit142.T1 {q m : ℕ} (M : PEFixedMachine.Machine (Fin q) (Fin m)) (eps : ℚ) (he : 0 < eps) :
+  have P := M.compileWith (Equiv.refl (Fin q)) (Equiv.refl (Fin m));
+  have D := PET1T2PaperSimulation.witness M (Equiv.refl (Fin q)) (Equiv.refl (Fin m)) eps he;
+  PaperDecoder D ∧
+    D.eps = eps ∧
+      D.low < D.high ∧
+        (∀ (w : List Bool) (t : ℕ),
+            ∃ state x,
+              D.run w (w.length + 2 + t) = some state ∧
+                state.hidden = some x ∧
+                  (∀ (c : PEFixedMachine.Configuration q (m + 2)),
+                      PET1T2PaperSimulation.Reads P x c ↔ c = P.run (P.start ⋯ w.get) t) ∧
+                    (∀ (c : PEFixedMachine.Configuration q (m + 2)),
+                        PET1T2PaperSimulation.Reads P x c →
+                          M.run (M.start w.get) t =
+                            M.decodeWith (Equiv.refl (Fin q)) (Equiv.refl (Fin m)) (P.heads 0 (P.start ⋯ w.get) t) c) ∧
+                      (D.high ≤ x D.accept ↔ (M.run (M.start w.get) t).state ∈ M.accepting) ∧
+                        ((M.run (M.start w.get) t).state ∉ M.accepting → x D.accept = D.low)) ∧
+          ∀ (L : Language), GeomForever eps L ↔ REPred L
+CoconutDecember.StatementAudit142.T2 (eps : ℚ) (he : 0 < eps) :
+  PaperGeomPoly eps = P ∧
+    ∀ (t : ℝ[X]),
+      PositiveTail (realTime t) →
+        ∀ (L : Language),
+          (Time1 (realTime t) L → PaperGeom eps (realTime t) L) ∧
+            (PaperGeom eps (realTime t) L → Time1 (fun n => (↑n + realTime t n) ^ 16) L)
+CoconutDecember.StatementAudit142.T3 :
+  ∃ c,
+    ∀ (eps : ℚ),
+      0 < eps →
+        (∀ (L : Language), December15Audit.Unbounded eps L ↔ REPred L) ∧
+          ∃ A,
+            A.eps = eps ∧
+              ∀ (R : Raw),
+                ∃ S w next f,
+                  (∀ (x : NoPERecognition145.Word) (t : ℕ), S.tape x t = f.config (R.tape x t)) ∧
+                    have X := A.table S next;
+                    have I := X.install;
+                    have μ := X.floorValue A.v;
+                    have D := A.D S.q S.m;
+                    D ≤ loadingBound c eps R ∧
+                      ∃ a,
+                        0 < a ∧
+                          December15Audit.PaperShape
+                              (T3T5NoPEStandardBridge.cfg finSumFinEquiv I.alphabet (I.modelAt μ) A.eps a (2 * X.p)
+                                (Sum.inl (I.layout.slot NoPEPostloadRoundedRun.A7.Slot.accept)) (1 / 8))
+                              eps ∧
+                            Phases I μ a (loadingBound c eps R) R ∧
+                              I.TraceAt μ D a ∧
+                                NoPEStoredTape.Stores I μ D a ∧ ClockAgreement I μ D a ∧ Readouts I μ D a
+CoconutDecember.StatementAudit142.T4 (eps : ℚ) (he : 0 < eps) :
+  (∀ (L : Language), (∃ H, December15Audit.By eps L H) ↔ P L) ∧
+    ∀ (t : ℝ[X]),
+      PositiveTail (realTime t) →
+        ∀ (L : Language),
+          have h := fun n => realTime t n + (↑n + 1) ^ 8;
+          (Time1 (realTime t) L → December15Audit.Timed eps h L) ∧
+            (December15Audit.Timed eps h L → Time1 (fun n => h n ^ 16) L)
+CoconutDecember.StatementAudit142.T5 {eps : ℚ} {d l : ℕ} {net : Fin l → I4.LayerWeights d} (D : Recognizer net)
+  (adm : Admissible D eps) :
+  ∃ q k M b,
+    WellFormed M ∧
+      ∀ (w : List Bool) (H : ℕ),
+        ∃ m ≤ b * ((w.length + 2) ^ PEJ5WindowMachineTime.Schedule145.exponent D.encoding + H) ^ 16,
+          ∃ answer,
+            T5UniformSingleTape.CleanHalt M (T5UniformSingleTape.pairWord w H) m answer ∧
+              (answer = true ↔
+                ∃ s ≤ H,
+                  ∃ state x,
+                    numerical D w (w.length + 2 + s) = some state ∧
+                      state.hidden = some x ∧ D.threshold ≤ x D.coordinate)
+CoconutDecember.StatementAudit142.C6 (eps : ℚ) (he : 0 < eps) (L : Language) :
+  (GeomForever eps L ↔ REPred L) ∧ (December15Audit.Unbounded eps L ↔ REPred L)
+CoconutDecember.StatementAudit142.T7 (eps : ℚ) (he : 0 < eps) :
+  (∀ (w : List Bool) (s : ℕ),
+      ∃ z,
+        PET7FirstEOS.observation eps w s = some z ∧
+          (PET7FirstEOS.FIRST w → 1 / 2 < z 3) ∧ (¬PET7FirstEOS.FIRST w → z 3 < 1 / 4)) ∧
+    (∃ a,
+        ∃ (ha : 0 < a),
+          have M := T7StandardFirst.witness { eps := eps, pos := he } a ha;
+          M.Recognizes none ∧
+            M.Recognizes (some fun n => n + 4) ∧
+              (∀ (w : List Bool) (s : ℕ), ¬T7FirstLower.FIRST w → M.stored w s < 1 / 4) ∧
+                ∀ (u : List Bool),
+                  ∃ s ≤ Nat.clog 2 (8 * ((true :: u).length + 2)),
+                    T7FirstLower.FirstHit M.read none (↑M.high) (true :: u) s ∧
+                      T7FirstLower.FirstHit M.read (some fun n => n + 4) (↑M.high) (true :: u) s) ∧
+      ∀ {κ : Type} [inst : Fintype κ] [inst_1 : Nonempty κ] (M : T7StandardFirst.Model κ eps) (D : Option (ℕ → ℕ)),
+        M.Recognizes D →
+          ∃ c,
+            0 < c ∧
+              ∃ n₀,
+                ∀ (u : List Bool),
+                  n₀ ≤ u.length + 1 →
+                    ∃ s,
+                      T7FirstLower.FirstHit M.read D (↑M.high) (true :: u) s ∧ c * Real.log (↑(u.length + 1) + 2) ≤ ↑s
+'CoconutDecember.StatementAudit142.T1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.StatementAudit142.T2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.StatementAudit142.T3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.StatementAudit142.T4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.StatementAudit142.T5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.StatementAudit142.C6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.StatementAudit142.T7' depends on axioms: [propext, Classical.choice, Quot.sound]

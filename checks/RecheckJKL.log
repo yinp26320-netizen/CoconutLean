@@ -1,0 +1,1664 @@
+Coconut.NoPEStandardWindowRun.guardBits_spec (T : ℚ) : T ≤ 2 ^ Coconut.NoPEStandardWindowRun.guardBits T
+'Coconut.NoPEStandardWindowRun.guardBits_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEStandardWindowRun.dyadicBits_spec (tol : ℚ) (htol : 0 < tol) :
+  1 / 2 ^ Coconut.NoPEStandardWindowRun.dyadicBits tol ≤ tol
+'Coconut.NoPEStandardWindowRun.dyadicBits_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEStandardWindowRun.vectorBits_spec (d : ℕ) (τ : ℚ) (hτ : 0 < τ) :
+  √↑d / 2 ^ Coconut.NoPEStandardWindowRun.vectorBits d τ ≤ ↑τ / 2
+'Coconut.NoPEStandardWindowRun.vectorBits_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEStandardWindowRun.grid_unit {k : ℕ} {τ : ℚ} (hk : 0 < k) (hτ : 0 < τ) :
+  1 / 2 ^ Coconut.NoPEStandardWindowRun.vectorBits k τ ≤ ↑τ / 2
+'Coconut.NoPEStandardWindowRun.grid_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEStandardWindowRun.store_bound {dmax : ℕ} {C m μ : ℚ} (hd : 0 < dmax) (hc : 1 ≤ C) (hm : 3 ≤ μ)
+  (hl : μ ≤ m) : 2 * C * μ ≤ 2 ^ Coconut.NoPEStandardWindowRun.noPEGuard dmax C m
+'Coconut.NoPEStandardWindowRun.store_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEStandardWindowRun.allocation_row {ι : Type} [Fintype ι] {dmax : ℕ} {R C m : ℚ}
+  (B : Coconut.T7FirstLower.Layer ι) (hd : 0 < dmax) (hr : 0 ≤ R) (hc : 1 ≤ C)
+  (hm : Coconut.NoPEStandardWindowRun.M R B ≤ m) (a N i : ℕ) :
+  (Coconut.NoPEStandardWindowRun.allocation B hd hr hc hm).zeta a N i =
+    Coconut.NoPEStandardWindowRun.rowUnit (a * (N ^ 8 + (i + 1))) / C / Coconut.NoPEStandardWindowRun.M R B
+'Coconut.NoPEStandardWindowRun.allocation_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEStandardWindowRun.tolerance_spec (eps B τ : ℚ) (he : 0 < eps) (ht : 0 < τ) :
+  0 < Coconut.NoPEStandardWindowRun.rootTolerance eps B τ ∧
+    Coconut.NoPEStandardWindowRun.rootTolerance eps B τ ≤
+      τ * Coconut.NoPEStandardWindowRun.lowerRoot eps ^ 2 / (2 * max 1 B)
+'Coconut.NoPEStandardWindowRun.tolerance_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEStandardWindowRun.norm_last {ι : Type} [Fintype ι] {g : ℕ} [Nonempty ι]
+  (p : Coconut.T7FirstLower.Reached.Allocation g) (a N i : ℕ) (eps : ℚ) (he : 0 < eps) (x : ι → ℚ) (j : ι) :
+  (Coconut.NoPEStandardWindowRun.norm p a N i eps he true x).result j =
+    Coconut.T7FirstLower.Reached.grid a N g i
+      (Coconut.T7FirstLower.Reached.center x j / Coconut.NoPEStandardWindowRun.denominator eps (p.zeta a N i) x)
+'Coconut.NoPEStandardWindowRun.norm_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEStandardWindowRun.head_result {g d : ℕ} (p : Coconut.T7FirstLower.Reached.Allocation g) (a N i : ℕ)
+  (hd : 0 < d) (q : Fin d → ℚ) (z : Fin (i + 1) → Coconut.T7FirstLower.Reached.Entry d) (v : ℚ)
+  (hv : ∀ (j : Fin (i + 1)) (k : Fin d), |(z j).value k| ≤ v) (k : Fin d) :
+  have τ := p.zeta a N i;
+  have weights :=
+    Coconut.NoPEStandardWindowRun.expWeight (Coconut.NoPEStandardWindowRun.exponentialBits (i + 1) τ v)
+      (Coconut.NoPEStandardWindowRun.scores τ v q z);
+  (Coconut.NoPEStandardWindowRun.head p a N i hd q z v hv).evaluate.result k =
+    Coconut.T7FirstLower.Reached.roundQ (Coconut.NoPEStandardWindowRun.vectorBits d τ)
+      ((∑ j, weights j * (z j).value k) / ∑ j, weights j)
+'Coconut.NoPEStandardWindowRun.head_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEStandardWindowRun.cache_birth {ι : Type} [Fintype ι] {d : ℕ} (a N g : ℕ)
+  (h : Coconut.T7FirstLower.AffineHead ι d) (x : ℕ → ι → ℚ) (i : ℕ) (j : Fin (i + 1)) (k : Fin d) :
+  have s := a * (N ^ 8 + (↑j + 1)) + g;
+  (Coconut.T7FirstLower.Reached.visible a N g h x i j).key k =
+      Coconut.T7FirstLower.Reached.roundQ s (Coconut.T7FirstLower.Reached.affine h.WK h.bK (x ↑j) k) ∧
+    (Coconut.T7FirstLower.Reached.visible a N g h x i j).value k =
+      Coconut.T7FirstLower.Reached.roundQ s (Coconut.T7FirstLower.Reached.affine h.WV h.bV (x ↑j) k)
+'Coconut.NoPEStandardWindowRun.cache_birth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEStandardWindowRun.same_head {g d : ℕ} (p : Coconut.T7FirstLower.Reached.Allocation g) (a N i : ℕ)
+  (hd : 0 < d) (v : ℚ) {q q' : Fin d → ℚ} {z z' : Fin (i + 1) → Coconut.T7FirstLower.Reached.Entry d}
+  (hv : ∀ (j : Fin (i + 1)) (k : Fin d), |(z j).value k| ≤ v)
+  (hv' : ∀ (j : Fin (i + 1)) (k : Fin d), |(z' j).value k| ≤ v) (eq : q = q') (ez : z = z') :
+  (Coconut.NoPEStandardWindowRun.head p a N i hd q z v hv).evaluate.result =
+    (Coconut.NoPEStandardWindowRun.head p a N i hd q' z' v hv').evaluate.result
+'Coconut.NoPEStandardWindowRun.same_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEStandardWindowRun.stage_rule {ι : Type} [Fintype ι] {g : ℕ} {R : ℚ} [Nonempty ι]
+  (p : Coconut.T7FirstLower.Reached.Allocation g) (a N : ℕ) (hr : 0 ≤ R) (B : Coconut.T7FirstLower.Layer ι)
+  (last : Bool) (x : Coconut.T7FirstLower.Reached.Fixed.Rows ι R) (i : ℕ) :
+  have c := Coconut.NoPEStandardWindowRun.stage p a N hr B last x;
+  have s := a * (N ^ 8 + (i + 1)) + g;
+  have τ := p.zeta a N i;
+  c.mid i =
+      Coconut.NoPEStandardWindowRun.normalizeWithPlan B.eps τ s false
+        (Coconut.T7FirstLower.Reached.residual₁ B (Coconut.T7FirstLower.Reached.Fixed.raw x i)
+          (Coconut.T7FirstLower.Reached.answers B c.heads i)) ∧
+    c.output i =
+      Coconut.NoPEStandardWindowRun.normalizeWithPlan B.eps τ s last
+        (Coconut.T7FirstLower.Reached.residual₂ B (c.mid i))
+'Coconut.NoPEStandardWindowRun.stage_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEStandardWindowRun.run_exact {ι : Type} [Fintype ι] [Nonempty ι]
+  (T : Coconut.T7FirstLower.Reached.Alphabet ι) {eps : ℚ} (bs : List (Coconut.T7FirstLower.Layer ι)) (a dmax : ℕ)
+  (hs : Coconut.NoPEStandardWindowRun.Shape bs eps dmax) (rawWord : List Bool) :
+  have r := Coconut.NoPEStandardWindowRun.run T bs a dmax hs rawWord;
+  Coconut.NoPEStandardWindowRun.Execution a (rawWord.length + 2) (Coconut.NoPEStandardWindowRun.guard T bs dmax)
+    (Coconut.NoPEStandardWindowRun.Cev T bs) (Coconut.NoPEStandardWindowRun.noPERadius T) bs r.input r.output
+'Coconut.NoPEStandardWindowRun.run_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEStandardWindowRun.stored_feedback {ι : Type} [Fintype ι] [Nonempty ι]
+  (T : Coconut.T7FirstLower.Reached.Alphabet ι) {eps : ℚ} (bs : List (Coconut.T7FirstLower.Layer ι)) (a dmax : ℕ)
+  (hs : Coconut.NoPEStandardWindowRun.Shape bs eps dmax) (rawWord : List Bool) (s : ℕ) :
+  have r := Coconut.NoPEStandardWindowRun.run T bs a dmax hs rawWord;
+  r.input (rawWord.length + 1 + s + 1) = r.output (rawWord.length + 1 + s)
+'Coconut.NoPEStandardWindowRun.stored_feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEStandardWindowRun.windowBit_iff {ι : Type} [Fintype ι] {eps : ℚ} {bs : List (Coconut.T7FirstLower.Layer ι)}
+  {dmax : ℕ} [Nonempty ι] (T : Coconut.T7FirstLower.Reached.Alphabet ι)
+  (hs : Coconut.NoPEStandardWindowRun.Shape bs eps dmax) (a : ℕ) (j : ι) (threshold : ℚ) (w : List Bool) (H : ℕ) :
+  Coconut.NoPEStandardWindowRun.windowBit T hs a j threshold w H = true ↔
+    ∃ s ≤ H, threshold ≤ (Coconut.NoPEStandardWindowRun.run T bs a dmax hs w).output (w.length + 1 + s) j
+'Coconut.NoPEStandardWindowRun.windowBit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPERawRecordError.stage_head {ι : Type} [Fintype ι] [Nonempty ι] (R : ℚ)
+  (hR : Coconut.T7FirstLower.Reached.Fixed.dim ι ≤ R) (model : List (Coconut.T7FirstLower.Layer ι))
+  (B : Coconut.T7FirstLower.Layer ι) (hB : B ∈ model) (a N i : ℕ) (last : Bool)
+  (x : Coconut.T7FirstLower.Reached.Fixed.Rows ι R) (y : ι → ℝ) (j : Fin B.H) (p : Coconut.Cache i (B.width j))
+  (X E : ℝ) (hX : 0 ≤ X) (hE : 0 ≤ E) (hy : Coconut.T7FirstLower.Bounded y ↑R)
+  (hp : ∀ (t : Fin i), ∃ v, Coconut.T7FirstLower.Bounded v ↑R ∧ p t = Coconut.T7FirstLower.headKV (B.heads j) v)
+  (hx :
+    Coconut.T7FirstLower.Near (Coconut.T7FirstLower.Reached.liftVec (Coconut.T7FirstLower.Reached.Fixed.raw x i)) y X)
+  (hold :
+    ∀ (t : Fin i),
+      Coconut.T7FirstLower.Near
+          (Coconut.NoPEPrefixToK.oldKV
+              (Coconut.T7FirstLower.Reached.Fixed.stage (Coconut.T7FirstLower.Reached.Fixed.allocation R model B hB) a N
+                B hR last x)
+              i j t).key
+          (p t).key E ∧
+        Coconut.T7FirstLower.Near
+          (Coconut.NoPEPrefixToK.oldKV
+              (Coconut.T7FirstLower.Reached.Fixed.stage (Coconut.T7FirstLower.Reached.Fixed.allocation R model B hB) a N
+                B hR last x)
+              i j t).value
+          (p t).value E) :
+  have A := Coconut.T7FirstLower.Reached.Fixed.allocation R model B hB;
+  have b := Coconut.T7FirstLower.Reached.Fixed.stage A a N B hR last x;
+  have δ := ↑(A.zeta a N i);
+  have h := B.heads j;
+  have m := Coconut.NoPEPrefixToK.oldKV b (i + 1) j (Fin.last i);
+  Coconut.T7FirstLower.Near m.key (Coconut.T7FirstLower.headKV h y).key
+      (↑(Coconut.T7FirstLower.Reached.Fixed.Budget.amp h.WK) * X + δ) ∧
+    Coconut.T7FirstLower.Near m.value (Coconut.T7FirstLower.headKV h y).value
+        (↑(Coconut.T7FirstLower.Reached.Fixed.Budget.amp h.WV) * X + δ) ∧
+      Coconut.T7FirstLower.Near ((Coconut.T7FirstLower.Reached.toHeadTrace (b.heads j)).output i)
+        (Coconut.NoPEPrefixToK.exactRead h p y)
+        (↑(Coconut.T7FirstLower.Reached.Fixed.Budget.D R h) * X +
+            ↑(Coconut.T7FirstLower.Reached.Fixed.Budget.G R h) * (E + δ) +
+          δ)
+'Coconut.NoPERawRecordError.stage_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPERawRecordError.stage_gain {ι : Type} [Fintype ι] [Nonempty ι] (R : ℚ)
+  (hR : Coconut.T7FirstLower.Reached.Fixed.dim ι ≤ R) (model : List (Coconut.T7FirstLower.Layer ι))
+  (B : Coconut.T7FirstLower.Layer ι) (hB : B ∈ model) (P : ℝ) (hP : 1 ≤ P) (r : ℚ) (hr : 0 ≤ r) :
+  ∃ S,
+    1 ≤ S ∧
+      ∀ (a N i : ℕ) (last : Bool) (x : Coconut.T7FirstLower.Reached.Fixed.Rows ι R) (y : ι → ℝ)
+        (p : (j : Fin B.H) → Coconut.Cache i (B.width j)) (E : ℝ),
+        0 ≤ E →
+          Coconut.T7FirstLower.Bounded y ↑R →
+            (∀ (j : Fin B.H) (t : Fin i),
+                ∃ v, Coconut.T7FirstLower.Bounded v ↑R ∧ p j t = Coconut.T7FirstLower.headKV (B.heads j) v) →
+              Coconut.NoPERawRecordError.gap
+                    (Coconut.T7FirstLower.Reached.liftVec (Coconut.T7FirstLower.Reached.Fixed.raw x i)) y ≤
+                  P * E + ↑r * Coconut.NoPERawRecordError.ξ R model a N i →
+                (∀ (j : Fin B.H) (t : Fin i),
+                    Coconut.T7FirstLower.Near
+                        (Coconut.NoPEPrefixToK.oldKV
+                            (Coconut.T7FirstLower.Reached.Fixed.stage
+                              (Coconut.T7FirstLower.Reached.Fixed.allocation R model B hB) a N B hR last x)
+                            i j t).key
+                        (p j t).key E ∧
+                      Coconut.T7FirstLower.Near
+                        (Coconut.NoPEPrefixToK.oldKV
+                            (Coconut.T7FirstLower.Reached.Fixed.stage
+                              (Coconut.T7FirstLower.Reached.Fixed.allocation R model B hB) a N B hR last x)
+                            i j t).value
+                        (p j t).value E) →
+                  have b :=
+                    Coconut.T7FirstLower.Reached.Fixed.stage
+                      (Coconut.T7FirstLower.Reached.Fixed.allocation R model B hB) a N B hR last x;
+                  have s := fun j => Coconut.NoPEPrefixToK.exactRead (B.heads j) (p j) y;
+                  Coconut.NoPERawRecordError.gap (Coconut.T7FirstLower.Reached.liftVec (b.output i))
+                        (Coconut.NoPEPrefixToK.outFormula B y s) ≤
+                      S * E +
+                        ↑(Coconut.T7FirstLower.Reached.Fixed.Budget.A R B * r + 1) *
+                          Coconut.NoPERawRecordError.ξ R model a N i ∧
+                    Coconut.NoPERawRecordError.gap (Coconut.T7FirstLower.Reached.liftVec (b.mid i))
+                        (Coconut.NoPEPrefixToK.midFormula B y s) ≤
+                      S * (E + Coconut.T7FirstLower.rowError a N i)
+'Coconut.NoPERawRecordError.stage_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPERawRecordError.raw_record_error {ι : Type} [Fintype ι] [Nonempty ι]
+  (T : Coconut.T7FirstLower.Reached.Alphabet ι) (pre : List (Coconut.T7FirstLower.Layer ι))
+  (L : Coconut.T7FirstLower.Layer ι) :
+  ∃ Λ,
+    1 ≤ Λ ∧
+      ∀ (a : ℕ),
+        0 < a →
+          ∀ (w : List Bool),
+            Coconut.NoPERawRecordError.error T pre L a w 0 = 0 ∧
+              ∀ (i : ℕ),
+                Coconut.NoPERawRecordError.error T pre L a w (i + 1) ≤
+                  Λ * Coconut.NoPERawRecordError.error T pre L a w i + Coconut.T7FirstLower.rowError a (w.length + 2) i
+'Coconut.NoPERawRecordError.raw_record_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPETargetWeightedCertificate.branch_weighted {m : ℕ} (ops : List (Coconut.NoPETargetWeightedCertificate.Op m))
+  (s : List (Fin m)) (z : ℝ) :
+  Coconut.NoPETargetWeightedCertificate.err (Coconut.NoPETargetWeightedCertificate.runBranch ops s)
+      (Coconut.NoPETargetWeightedCertificate.approxBranch ops s z) ≤
+    Coconut.NoPETargetWeightedCertificate.err s z
+'Coconut.NoPETargetWeightedCertificate.branch_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPETargetWeightedCertificate.with_row_error {m : ℕ} (ops : List (Coconut.NoPETargetWeightedCertificate.Op m))
+  (s : List (Fin m)) (z z' ε : ℝ) (h : |z' - Coconut.NoPETargetWeightedCertificate.approxBranch ops s z| ≤ ε) :
+  Coconut.NoPETargetWeightedCertificate.err (Coconut.NoPETargetWeightedCertificate.runBranch ops s) z' ≤
+    Coconut.NoPETargetWeightedCertificate.err s z +
+      Coconut.Stack.base m ^ (Coconut.NoPETargetWeightedCertificate.runBranch ops s).length * ε
+'Coconut.NoPETargetWeightedCertificate.with_row_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPETargetWeightedCertificate.two_stacks_online {m : ℕ} (S : ℕ → Fin 2 → List (Fin m)) (z : ℕ → Fin 2 → ℝ)
+  (ops : ℕ → Fin 2 → List (Coconut.NoPETargetWeightedCertificate.Op m)) (ε : ℕ → Fin 2 → ℝ) (u g q γ : ℝ) (hg : 0 ≤ g)
+  (hq : 0 ≤ q) (hcap : u + g ≤ γ) (hinit : ∀ (j : Fin 2), Coconut.NoPETargetWeightedCertificate.err (S 0 j) (z 0 j) ≤ u)
+  (hreference : ∀ (t : ℕ) (j : Fin 2), S (t + 1) j = Coconut.NoPETargetWeightedCertificate.runBranch (ops t j) (S t j))
+  (hnoise :
+    ∀ (t : ℕ),
+      (∀ (j : Fin 2), Coconut.NoPETargetWeightedCertificate.err (S t j) (z t j) ≤ γ) →
+        ∀ (j : Fin 2),
+          |z (t + 1) j - Coconut.NoPETargetWeightedCertificate.approxBranch (ops t j) (S t j) (z t j)| ≤ ε t j)
+  (hbudget : ∀ (t : ℕ) (j : Fin 2), Coconut.Stack.base m ^ (S (t + 1) j).length * ε t j ≤ g * (1 - q) * q ^ t) (t : ℕ)
+  (j : Fin 2) :
+  Coconut.NoPETargetWeightedCertificate.err (S t j) (z t j) ≤ u + g * (1 - q ^ t) ∧
+    |z t j - Coconut.Stack.encode (S t j)| ≤ γ
+'Coconut.NoPETargetWeightedCertificate.two_stacks_online' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPETargetWeightedCertificate.weighted_decay {m n c t L : ℕ} {e d ε : ℝ} (he : 0 ≤ e) (hd : 0 ≤ d)
+  (hL : L ≤ n + c + 2 * t) (hη : ε ≤ e * d ^ t) :
+  Coconut.Stack.base m ^ L * ε ≤ Coconut.Stack.base m ^ (n + c) * e * (Coconut.Stack.base m ^ 2 * d) ^ t
+'Coconut.NoPETargetWeightedCertificate.weighted_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEPostloadRoundedRun.Budget.uniform_precision (m D : ℕ) (K C C₀ g E ρ : ℝ) (hK : 0 ≤ K) (hC : 0 ≤ C)
+  (hC₀ : 0 ≤ C₀) (hg : 0 < g) (hE : 0 < E) (hρ : 0 < ρ) :
+  ∃ a b,
+    0 < a ∧
+      0 < Coconut.NoPEPostloadRoundedRun.Budget.dyadic b ∧
+        Coconut.NoPEPostloadRoundedRun.Budget.dyadic b ≤ E ∧
+          (∀ (n i : ℕ), Coconut.NoPEPostloadRoundedRun.Budget.rowNoise a n i ≤ ρ) ∧
+            (∀ (n J : ℕ),
+                J ≤ n + 2 + D * (n + 1) ^ 9 →
+                  ↑J * K ^ J * Coconut.NoPEPostloadRoundedRun.Budget.rowNoise a n 0 ≤
+                    Coconut.NoPEPostloadRoundedRun.Budget.dyadic b / Coconut.Stack.base m ^ (n + 4)) ∧
+              ∀ (n I t L : ℕ),
+                n + 2 ≤ I →
+                  L ≤ n + 4 + 2 * t →
+                    Coconut.Stack.base m ^ L *
+                        Coconut.NoPEPostloadRoundedRun.Budget.targetNoise (Coconut.Stack.base m) C C₀
+                          (Coconut.NoPEPostloadRoundedRun.Budget.dyadic b) a n I t ≤
+                      g * (1 - 1 / 2) * (1 / 2) ^ t
+'Coconut.NoPEPostloadRoundedRun.Budget.uniform_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEPostloadRoundedRun.Budget.handoff_weighted {m n : ℕ} (s : List (Fin m)) (z C e₀ : ℝ) (hC : 0 ≤ C)
+  (he₀ : 0 ≤ e₀) (hlen : s.length ≤ n)
+  (hclose : |z - Coconut.Stack.encode s| ≤ C * (e₀ / Coconut.Stack.base m ^ (n + 4))) :
+  Coconut.NoPETargetWeightedCertificate.err s z ≤ C * e₀
+'Coconut.NoPEPostloadRoundedRun.Budget.handoff_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEPostloadRoundedRun.Entry.comparison_stack {p : ℕ} (h l r : Fin p) (v : Coconut.Vec p) (y : Coconut.Phys p)
+  (hk : 0 < y (Sum.inl h)) {s : Fin p} (hs : s = l ∨ s = r) :
+  Coconut.NoPEPostloadRoundedRun.Entry.comparison h l r v y (Sum.inl s) = y (Sum.inl s)
+'Coconut.NoPEPostloadRoundedRun.Entry.comparison_stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEPostloadRoundedRun.Entry.comparison_euclidean {p : ℕ} (h l r : Fin p) (v : Coconut.Vec p)
+  (y : Coconut.Phys p) {c e R : ℝ} (he : 0 ≤ e) (hR : 0 ≤ R) (hv : v h = 1) (hbox : Coconut.ScaleBounds.Bounded R v)
+  (hk : 0 < y (Sum.inl h)) (err : ∀ (i : Fin p ⊕ Fin p), |y i - (c • Coconut.pair v) i| ≤ e) :
+  √(∑ i, (y i - Coconut.NoPEPostloadRoundedRun.Entry.comparison h l r v y i) ^ 2) ≤ √(2 * ↑p) * ((R + 2) * e)
+'Coconut.NoPEPostloadRoundedRun.Entry.comparison_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEPostloadRoundedRun.Entry.first_row_handoff_charge (m n length : ℕ) (hlen : length ≤ n + 4) {ε C : ℝ}
+  (hε : 0 ≤ ε) (hC : 0 ≤ C) :
+  Coconut.Stack.base m ^ length * (C * Coconut.NoPEPostloadRoundedRun.Entry.handoffError m n ε) ≤ C * ε
+'Coconut.NoPEPostloadRoundedRun.Entry.first_row_handoff_charge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Coconut.NoPEPostloadRoundedRun.Entry.acceptance_initial {p q : ℕ} (a : Fin p) (v : Coconut.Vec p) (y : Coconut.Phys p)
+  (A : Finset (Fin q)) (q₀ : Fin q) {c e : ℝ} (hc : 1 / 2 ≤ c) (he : e < 1 / 16)
+  (haccept : v a = Coconut.DecodedMachineHandoff.accepted A q₀)
+  (err : |y (Sum.inl a) - (c • Coconut.pair v) (Sum.inl a)| ≤ e) :
+  (q₀ ∉ A → y (Sum.inl a) < 1 / 16) ∧ (q₀ ∈ A → 1 / 8 ≤ y (Sum.inl a))
+'Coconut.NoPEPostloadRoundedRun.Entry.acceptance_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEPostloadRoundedRun.feedback_cache_frozen {p H d r I : ℕ} {bs : Coconut.CausalNetwork.Network p H d r}
+  (evalRow : Coconut.NoPEPostloadRoundedRun.RowUpdate bs) (initial : Coconut.FeedbackPrefix.State bs I)
+  (writeOld :
+    ∀ (i : ℕ) (s : Coconut.FeedbackPrefix.State bs i) (layer : Fin (List.length bs)) (h : Fin H) (j : Fin i),
+      Coconut.CausalNetwork.cacheAt bs (evalRow i s).caches layer h j.castSucc =
+        Coconut.CausalNetwork.cacheAt bs s.caches layer h j)
+  (t : ℕ) (layer : Fin (List.length bs)) (h : Fin H) (j : Fin I) :
+  Coconut.CausalNetwork.cacheAt bs (Coconut.NoPEPostloadRoundedRun.feedbackFrom evalRow initial t).caches layer h
+      (Fin.castAdd t j) =
+    Coconut.CausalNetwork.cacheAt bs initial.caches layer h j
+'Coconut.NoPEPostloadRoundedRun.feedback_cache_frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEPostloadRoundedRun.postload_rounded_run {p heads d r I q m : ℕ}
+  {bs : Coconut.CausalNetwork.Network p heads d r} (evalRow : Coconut.NoPEPostloadRoundedRun.RowUpdate bs)
+  (handoff : Coconut.FeedbackPrefix.State bs I) (M : Coconut.Machine.Program q m) (c₀ : Coconut.Machine.Config q m)
+  (A : Finset (Fin q)) (carrier acceptSlot : Fin p) (slots : Fin 2 → Fin p)
+  (frame : (t : ℕ) → Coconut.FeedbackPrefix.State bs (I + t) → Prop)
+  (comparison : (t : ℕ) → Coconut.FeedbackPrefix.State bs (I + t) → Coconut.Phys p) (a n : ℕ) (ε g γ W H H₀ R : ℝ)
+  (hε : 0 ≤ ε) (hg : 0 ≤ g) (hγ : 0 ≤ γ) (hcap : 8 * ε + g ≤ γ) (hW : 0 ≤ W) (hH : 0 ≤ H) (hH₀ : 0 ≤ H₀) (hR : 0 ≤ R)
+  (hI : n + 2 ≤ I) (hlen : ∀ (k : Fin 2), (Coconut.NoPEPostloadRoundedRun.stackWord c₀ k).length ≤ n)
+  (startFrame : frame 0 handoff) (startCarrier : 1 / 4 ≤ handoff.hidden (Sum.inl carrier))
+  (startStacks :
+    ∀ (k : Fin 2),
+      Coconut.NoPETargetWeightedCertificate.err (Coconut.NoPEPostloadRoundedRun.stackWord c₀ k)
+          (Coconut.NoPEPostloadRoundedRun.stackRead carrier slots handoff.hidden k) ≤
+        8 * ε)
+  (startGap :
+    (c₀.state ∈ A → 1 / 8 ≤ handoff.hidden (Sum.inl acceptSlot)) ∧
+      (c₀.state ∉ A → handoff.hidden (Sum.inl acceptSlot) ≤ 1 / 16))
+  (charges :
+    ∀ (t L : ℕ),
+      n + 2 ≤ I →
+        L ≤ n + 4 + 2 * t →
+          Coconut.Stack.base m ^ L *
+              Coconut.NoPEPostloadRoundedRun.Budget.targetNoise (Coconut.Stack.base m) (4 * (1 + R) * (1 + W * H))
+                (4 * (1 + R) * (W * H₀)) ε a n I t ≤
+            g * (1 - 1 / 2) * (1 / 2) ^ t)
+  (rowFacts :
+    ∀ (t : ℕ) (s : Coconut.FeedbackPrefix.State bs (I + t)),
+      frame t s →
+        (∀ (k : Fin 2),
+            Coconut.NoPETargetWeightedCertificate.err
+                (Coconut.NoPEPostloadRoundedRun.stackWord (Coconut.NoPEPostloadRoundedRun.sourceRun M c₀ t) k)
+                (Coconut.NoPEPostloadRoundedRun.stackRead carrier slots s.hidden k) ≤
+              γ) →
+          have next := evalRow (I + t) s;
+          have selected := Coconut.CausalNetwork.pass bs s.caches (comparison t s);
+          have η := Coconut.NoPEPostloadRoundedRun.Budget.rowNoise a n (I + t + 1);
+          have perturb := Coconut.NoPEPostloadRoundedRun.comparisonOutputError (Coconut.Stack.base m) W H H₀ ε a n I t;
+          frame (t + 1) next ∧
+            (Coconut.NoPEPostloadRoundedRun.referenceAccepts M c₀ A (t + 1) →
+                1 / 8 ≤ next.hidden (Sum.inl acceptSlot)) ∧
+              (¬Coconut.NoPEPostloadRoundedRun.referenceAccepts M c₀ A (t + 1) →
+                  next.hidden (Sum.inl acceptSlot) ≤ 1 / 16) ∧
+                η + perturb ≤ 1 / 4 ∧
+                  (∀ (j : Fin p ⊕ Fin p), |next.hidden j - (Coconut.CausalNetwork.pass bs s.caches s.hidden).1 j| ≤ η) ∧
+                    (∀ (j : Fin p ⊕ Fin p),
+                        |(Coconut.CausalNetwork.pass bs s.caches s.hidden).1 j - selected.1 j| ≤ perturb) ∧
+                      1 / 2 ≤ selected.1 (Sum.inl carrier) ∧
+                        ∀ (k : Fin 2),
+                          have value :=
+                            Coconut.NoPETargetWeightedCertificate.approxBranch
+                              (Coconut.NoPEPostloadRoundedRun.operations M
+                                (Coconut.NoPEPostloadRoundedRun.sourceRun M c₀ t) k)
+                              (Coconut.NoPEPostloadRoundedRun.stackWord
+                                (Coconut.NoPEPostloadRoundedRun.sourceRun M c₀ t) k)
+                              (Coconut.NoPEPostloadRoundedRun.stackRead carrier slots s.hidden k);
+                          |value| ≤ R ∧ selected.1 (Sum.inl (slots k)) = selected.1 (Sum.inl carrier) * value)
+  (t : ℕ) :
+  have s := Coconut.NoPEPostloadRoundedRun.feedbackFrom evalRow handoff t;
+  frame t s ∧
+    1 / 4 ≤ s.hidden (Sum.inl carrier) ∧
+      (∀ (k : Fin 2),
+          Coconut.NoPETargetWeightedCertificate.err
+                (Coconut.NoPEPostloadRoundedRun.stackWord (Coconut.NoPEPostloadRoundedRun.sourceRun M c₀ t) k)
+                (Coconut.NoPEPostloadRoundedRun.stackRead carrier slots s.hidden k) ≤
+              8 * ε + g * (1 - (1 / 2) ^ t) ∧
+            |Coconut.NoPEPostloadRoundedRun.stackRead carrier slots s.hidden k -
+                  Coconut.Stack.encode
+                    (Coconut.NoPEPostloadRoundedRun.stackWord (Coconut.NoPEPostloadRoundedRun.sourceRun M c₀ t) k)| ≤
+              γ) ∧
+        (Coconut.NoPEPostloadRoundedRun.referenceAccepts M c₀ A t → 1 / 8 ≤ s.hidden (Sum.inl acceptSlot)) ∧
+          (¬Coconut.NoPEPostloadRoundedRun.referenceAccepts M c₀ A t → s.hidden (Sum.inl acceptSlot) ≤ 1 / 16)
+'Coconut.NoPEPostloadRoundedRun.postload_rounded_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEPostloadRoundedRun.Cleanup.floorGrid_pair_sum (bits : ℕ) (x : ℝ) :
+  |Coconut.NoPEPostloadRoundedRun.Cleanup.floorGrid bits x +
+        Coconut.NoPEPostloadRoundedRun.Cleanup.floorGrid bits (-x)| ≤
+    1 / 2 ^ bits
+'Coconut.NoPEPostloadRoundedRun.Cleanup.floorGrid_pair_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEPostloadRoundedRun.Cleanup.floorGrid_record {p : ℕ} (bits : ℕ) (v : Coconut.Vec p) (divisor : ℝ) :
+  have y := fun i => Coconut.NoPEPostloadRoundedRun.Cleanup.floorGrid bits (Coconut.pair v i / divisor);
+  have c := Coconut.pair fun i => y (Sum.inl i);
+  ∀ (i : Fin p ⊕ Fin p), |y i - c i| ≤ 1 / 2 ^ bits
+'Coconut.NoPEPostloadRoundedRun.Cleanup.floorGrid_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEPostloadRoundedRun.Cleanup.floorGrid_accept {p : ℕ} (bits : ℕ) (v : Coconut.Vec p) (divisor : ℝ)
+  (h acc : Fin p) (accepted : Prop) [Decidable accepted] (hbit : v acc = if accepted then v h else 0) :
+  Coconut.NoPEPostloadRoundedRun.Cleanup.floorGrid bits (v acc / divisor) =
+    if accepted then Coconut.NoPEPostloadRoundedRun.Cleanup.floorGrid bits (v h / divisor) else 0
+'Coconut.NoPEPostloadRoundedRun.Cleanup.floorGrid_accept' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEPostloadRoundedRun.Cleanup.fused_commit_store {p H d r q : ℕ}
+  (B : Coconut.AttentionBlock.Parameters p H d r) (acceptSlot carrier : Fin p) (ctrl : Fin q → Fin p)
+  (accepting : Finset (Fin q)) (kept : Finset (Fin p)) (j : Fin q) (hca : carrier ≠ acceptSlot) (hkeep : carrier ∈ kept)
+  (x : Coconut.Phys p) (bits : ℕ) (divisor : ℝ)
+  (plateau :
+    ∀ (k : Fin q),
+      have u := x + Coconut.AttentionBlock.feedForward B x;
+      u (Sum.inl (ctrl k)) = if k = j then u (Sum.inl carrier) else 0) :
+  have P :=
+    Coconut.NoPEPostloadRoundedRun.Cleanup.pairMap
+      (Coconut.NoPEPostloadRoundedRun.Cleanup.targetMap acceptSlot ctrl accepting kept);
+  have residual := x + Coconut.AttentionBlock.feedForward (Coconut.NoPEPostloadRoundedRun.Cleanup.fuse B P) x;
+  have stored := fun i => Coconut.NoPEPostloadRoundedRun.Cleanup.floorGrid bits (residual i / divisor);
+  (stored (Sum.inl acceptSlot) = if j ∈ accepting then stored (Sum.inl carrier) else 0) ∧
+    (∀ (i : Fin p), i ≠ acceptSlot → i ∉ kept → stored (Sum.inl i) = 0 ∧ stored (Sum.inr i) = 0) ∧
+      ∀ (i : Fin p ⊕ Fin p), |stored i - Coconut.pair (fun v => stored (Sum.inl v)) i| ≤ 1 / 2 ^ bits
+'Coconut.NoPEPostloadRoundedRun.Cleanup.fused_commit_store' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEPostloadRoundedRun.A7.localRow_next_comparison {p q s H d old : ℕ}
+  (L : Coconut.NoPEPostloadRoundedRun.A7.Layout p q s) (A : Finset (Fin q))
+  (B : Coconut.AttentionBlock.Parameters p H d old) (K : ℚ) (J : Matrix (Fin p) (Fin p) ℚ) (z : Coconut.Phys p)
+  (reference : Coconut.Vec p) (next : Fin q) (a n i cStore : ℕ) (divisor : ℝ) {c C₂ r : ℝ} (hc : 0 < c) (hC : 0 ≤ C₂)
+  (hr : 0 ≤ r)
+  (inputError :
+    ∀ (j : Fin p ⊕ Fin p),
+      |z j - Coconut.pair reference j| ≤ C₂ * (r + Coconut.NoPEPostloadRoundedRun.Budget.rowNoise a n i))
+  (small :
+    ↑(Coconut.GroupBudget.matrixBudget J) * (C₂ * (r + Coconut.NoPEPostloadRoundedRun.Budget.rowNoise a n i)) *
+        (↑q + 1) ≤
+      c / 32)
+  (hrefCarrier : Coconut.qmul J reference (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.carrier) = c)
+  (hrefControl :
+    ∀ (j : Fin q),
+      Coconut.qmul J reference (L.slot (Coconut.NoPEPostloadRoundedRun.A7.Slot.control j)) =
+        Coconut.NoPEPostloadRoundedRun.A7Platform.control c next j)
+  (hrefWork :
+    ∀ (j : Fin s),
+      Coconut.qmul J reference (L.slot (Coconut.NoPEPostloadRoundedRun.A7.Slot.other j)) =
+        ↑(Coconut.NoPEPostloadRoundedRun.A7.fixedBit L j) * c) :
+  have rphys :=
+    z +
+      Coconut.AttentionBlock.feedForward
+        (Coconut.NoPEPostloadRoundedRun.A7.terminal B K
+          (Coconut.NoPEPostloadRoundedRun.A7.withCommit (Coconut.NoPEPostloadRoundedRun.A7.cleanup L A) J))
+        z;
+  have y := fun j =>
+    Coconut.NoPEPostloadRoundedRun.Cleanup.floorGrid (Coconut.NoPEPostloadRoundedRun.Budget.rowBits a n i + cStore)
+      (rphys j / divisor);
+  have v :=
+    Coconut.NoPEPostloadRoundedRun.A7.targetValues L A next
+      (y (Sum.inl (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.carrier)))
+      (y (Sum.inl (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.left)))
+      (y (Sum.inl (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.right)));
+  (∀ (j : Fin p), y (Sum.inl j) = v j) ∧
+    (y (Sum.inl (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.accept)) =
+        if next ∈ A then y (Sum.inl (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.carrier)) else 0) ∧
+      √(∑ j, (y j - Coconut.pair v j) ^ 2) ≤ √↑p * Coconut.NoPEPostloadRoundedRun.Budget.rowNoise a n i
+'Coconut.NoPEPostloadRoundedRun.A7.localRow_next_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEPostloadRoundedRun.TargetRow.selected_weighted {q m : ℕ} (M : Coconut.Machine.Program q m)
+  (c : Coconut.Machine.Config q m) (x : Coconut.Machine.Encoded q) :
+  Coconut.NoPETargetWeightedCertificate.err (Coconut.Machine.step M c).left
+        (Coconut.NoPEPostloadRoundedRun.TargetRow.selectedValue M x (Coconut.Machine.active c)).left ≤
+      Coconut.NoPETargetWeightedCertificate.err c.left x.left ∧
+    Coconut.NoPETargetWeightedCertificate.err (Coconut.Machine.step M c).right
+        (Coconut.NoPEPostloadRoundedRun.TargetRow.selectedValue M x (Coconut.Machine.active c)).right ≤
+      Coconut.NoPETargetWeightedCertificate.err c.right x.right
+'Coconut.NoPEPostloadRoundedRun.TargetRow.selected_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEPostloadRoundedRun.A7.cleanup_target_plateaus {p q s : ℕ}
+  (L : Coconut.NoPEPostloadRoundedRun.A7.Layout p q s) (A : Finset (Fin q)) (next : Fin q) (w : Coconut.Vec p)
+  (hh : 0 < w (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.carrier))
+  (hT :
+    w (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.carrier) / 2 < Coconut.NoPEPostloadRoundedRun.A7.controlSum L w)
+  (hcontrol :
+    ∀ (j : Fin q),
+      |w (L.slot (Coconut.NoPEPostloadRoundedRun.A7.Slot.control j)) -
+            Coconut.NoPEPostloadRoundedRun.A7Platform.control
+              (w (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.carrier)) next j| ≤
+        w (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.carrier) / 8)
+  (hwork :
+    ∀ (j : Fin s),
+      |w (L.slot (Coconut.NoPEPostloadRoundedRun.A7.Slot.other j)) -
+            ↑(Coconut.NoPEPostloadRoundedRun.A7.fixedBit L j) *
+              w (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.carrier)| <
+        2 * w (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.carrier)) :
+  Coconut.Groups.eval (Coconut.NoPEPostloadRoundedRun.A7.cleanup L A) w =
+    Coconut.NoPEPostloadRoundedRun.A7.targetValues L A next (w (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.carrier))
+      (w (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.left)) (w (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.right))
+'Coconut.NoPEPostloadRoundedRun.A7.cleanup_target_plateaus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEPostload145.handoff_commit {p q s : ℕ} (L : Coconut.NoPEPostloadRoundedRun.A7.Layout p q s) (pc : Fin s)
+  (q₀ : Fin q) (distinct : pc ≠ L.initFlag) (x : Coconut.Vec p) (c r : ℝ)
+  (car : x (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.carrier) = c)
+  (left : x (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.left) = 0)
+  (right : x (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.right) = c * r)
+  (inactive : ∀ (j : Fin q), x (L.slot (Coconut.NoPEPostloadRoundedRun.A7.Slot.control j)) = 0)
+  (loading :
+    ∀ (j : Fin s),
+      x (L.slot (Coconut.NoPEPostloadRoundedRun.A7.Slot.other j)) =
+        if j = pc then c else ↑(Coconut.NoPEPostloadRoundedRun.A7.fixedBit L j) * c) :
+  Coconut.NoPEPostload145.Proposal L (Coconut.qmul (Coconut.NoPEPostload145.install L pc q₀) x) c q₀ 0 r
+'Coconut.NoPEPostload145.handoff_commit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEPostload145.running_commit {p q s : ℕ} (L : Coconut.NoPEPostloadRoundedRun.A7.Layout p q s) (pc : Fin s)
+  (q₀ : Fin q) (distinct : pc ≠ L.initFlag) {x : Coconut.Vec p} {c l r : ℝ} {u : Fin q}
+  (h : Coconut.NoPEPostload145.Proposal L x c u l r) :
+  Coconut.NoPEPostload145.Proposal L (Coconut.qmul (Coconut.NoPEPostload145.install L pc q₀) x) c u l r
+'Coconut.NoPEPostload145.running_commit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEPostload145.native_comparison {p q s m : ℕ} {L : Coconut.NoPEPostloadRoundedRun.A7.Layout p q s}
+  {D : Coconut.SampleSlots.Layout p} {P : Coconut.NoPEPostloadRoundedRun.NativeTarget.Layout q m p} {i : ℕ}
+  (W : Coconut.NoPEPostload145.Wiring L D P) (pc : Fin s) (q₀ : Fin q) (distinct : pc ≠ L.initFlag)
+  (M : Coconut.Machine.Program q m) (body : Coconut.NoPEPostload145.Body L P M)
+  (ports : Coconut.NoPEPostload145.ClockPorts L D) (A : Finset (Fin q)) (C : Coconut.Machine.Config q m) (hp : 0 < p)
+  (eps K scalar : ℚ) (heps : 0 < eps) (hk : 0 < K)
+  (past : Coconut.CausalNetwork.Caches (Coconut.NoPEPostload145.timedNetwork D body hp eps K scalar heps) i)
+  (hist : past.1 1 = past.1 0 ∧ past.2.1 1 = past.2.1 0) (a l r : ℝ) (ha : 0 < a)
+  (hl : Coconut.NoPETargetWeightedCertificate.err C.left l ≤ Coconut.NoPEPostloadRoundedRun.TargetRow.margin m)
+  (hr : Coconut.NoPETargetWeightedCertificate.err C.right r ≤ Coconut.NoPEPostloadRoundedRun.TargetRow.margin m) :
+  have v := Coconut.NoPEPostload145.clean L A C.state l r;
+  have input := a • Coconut.pair v;
+  have out :=
+    (Coconut.CausalNetwork.pass (Coconut.NoPEPostload145.timedNetwork D body hp eps K scalar heps) past input).1;
+  have g := Coconut.NoPEPostload145.timedGain D body eps K a v;
+  have w := Coconut.Groups.run (Coconut.NoPEPostload145.timedGroups D body) v;
+  have c := Coconut.scale eps g w;
+  have y :=
+    Coconut.NoPEPostloadRoundedRun.TargetRow.selectedValue M (Coconut.NoPEPostload145.decoded C.state l r)
+      (Coconut.Machine.active C);
+  0 < c ∧
+    Coconut.layerNorm eps out = Coconut.pair (c • w) ∧
+      Coconut.NoPEPostload145.Proposal L
+        (Coconut.qmul (Coconut.NoPEPostload145.install L pc q₀) (Coconut.qmul body.commit (c • w))) c
+        (Coconut.Machine.step M C).state y.left y.right
+'Coconut.NoPEPostload145.native_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEPostload145.birth_grid {p i r : ℕ} (bs : Coconut.CausalNetwork.Network p 2 p r) (a n guard : ℕ)
+  (x : ℕ → Fin (List.length bs) → Coconut.Phys p) (k : Fin (List.length bs)) (j : Fin 2) (t : Fin i) :
+  have b := Coconut.NoPEPostload145.rowBits a n (↑t + 1) + guard;
+  Coconut.CausalNetwork.cacheAt bs (Coconut.NoPEPostload145.history bs a n guard x i) k j t =
+    Coconut.NoPEPostloadRoundedRun.roundKV (Coconut.NoPEPostload145.grid b) (Coconut.NoPEPostload145.grid b)
+      (Coconut.bornKV (Coconut.CausalNetwork.layerHead bs k j) (x (↑t + 1) k))
+'Coconut.NoPEPostload145.birth_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEPostload145.rounded_target_row {p q s w m : ℕ} {L : Coconut.NoPEPostloadRoundedRun.A7.Layout p q s}
+  {D : Coconut.SampleSlots.Layout p} {P : Coconut.NoPEPostloadRoundedRun.NativeTarget.Layout q m p}
+  (W : Coconut.NoPEPostload145.Wiring L D P) (pc : Fin s) (q₀ : Fin q) (distinct : pc ≠ L.initFlag)
+  (M : Coconut.Machine.Program q m) (body : Coconut.NoPEPostload145.Body L P M)
+  (ports : Coconut.NoPEPostload145.ClockPorts L D) (A : Finset (Fin q)) (C : Coconut.Machine.Config q m) (hp : 0 < p)
+  (eps K scalar : ℚ) (heps : 0 < eps) (hk : 0 < K) (B : Coconut.AttentionBlock.Parameters p 2 p w) (same : B.eps = eps)
+  (a n guard i : ℕ)
+  (x : ℕ → Fin (List.length (Coconut.NoPEPostload145.timedNetwork D body hp eps K scalar heps)) → Coconut.Phys p)
+  (old z : Coconut.Phys p) (l r e unit C₂ gain div width : ℝ)
+  (current : Coconut.NoPEPostload145.Stored L A C.state old l r e unit)
+  (hl :
+    Coconut.NoPETargetWeightedCertificate.err C.left
+        (Coconut.NoPEPostload145.ratio L old (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.left)) ≤
+      Coconut.NoPEPostloadRoundedRun.TargetRow.margin m)
+  (hr :
+    Coconut.NoPETargetWeightedCertificate.err C.right
+        (Coconut.NoPEPostload145.ratio L old (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.right)) ≤
+      Coconut.NoPEPostloadRoundedRun.TargetRow.margin m)
+  (pre :
+    Coconut.NoPEPostload145.Before (Coconut.NoPEPostload145.beforeFFN D body hp eps K scalar heps a n guard i x) old z
+      unit (C₂ * Coconut.NoPEPostload145.rowNoise a n (i + 1)) gain)
+  (hC₂ : 0 ≤ C₂) (hg : 0 ≤ gain) (hu : 0 ≤ unit) :
+  have c := Coconut.NoPEPostload145.referenceScale D body A C.state eps K old;
+  have b := Coconut.NoPEPostload145.rowBits a n (i + 1) + guard;
+  have δ := C₂ * Coconut.NoPEPostload145.rowNoise a n (i + 1) + gain * unit;
+  have data := Coconut.NoPEPostload145.mergedResidual L pc q₀ body.commit A B K z;
+  have y :=
+    Coconut.NoPEPostloadRoundedRun.TargetRow.selectedValue M
+      (Coconut.NoPEPostload145.decoded C.state
+        (Coconut.NoPEPostload145.ratio L old (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.left))
+        (Coconut.NoPEPostload145.ratio L old (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.right)))
+      (Coconut.Machine.active C);
+  Coconut.NoPEPostload145.mergeGain L pc q₀ body.commit * δ * (↑q + 1) ≤ c / 32 →
+    ↑eps ≤ (↑K * c) ^ 2 →
+      Coconut.NoPEPostload145.Upper eps data div width →
+        width ≤ ↑K * c →
+          Coconut.NoPEPostloadRoundedRun.Budget.dyadic b ≤ 1 / 32 →
+            Coconut.NoPEPostload145.Stored L A (Coconut.Machine.step M C).state
+              (Coconut.NoPEPostload145.store b div data) y.left y.right
+              (12 * Coconut.NoPEPostloadRoundedRun.Budget.dyadic b +
+                4 * (Coconut.NoPEPostload145.mergeGain L pc q₀ body.commit * δ) / c)
+              (Coconut.NoPEPostloadRoundedRun.Budget.dyadic b)
+'Coconut.NoPEPostload145.rounded_target_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEPostload145.first_target {p q s m : ℕ} {L : Coconut.NoPEPostloadRoundedRun.A7.Layout p q s}
+  {D : Coconut.SampleSlots.Layout p} {P : Coconut.NoPEPostloadRoundedRun.NativeTarget.Layout q m p}
+  (W : Coconut.NoPEPostload145.Wiring L D P) (pc : Fin s) (q₀ : Fin q) (distinct : pc ≠ L.initFlag)
+  (M : Coconut.Machine.Program q m) (body : Coconut.NoPEPostload145.Body L P M)
+  (ports : Coconut.NoPEPostload145.ClockPorts L D) (A : Finset (Fin q)) (word : List (Fin m)) (hp : 0 < p)
+  (eps K scalar : ℚ) (heps : 0 < eps) (a guard I : ℕ)
+  (x : ℕ → Fin (List.length (Coconut.NoPEPostload145.timedNetwork D body hp eps K scalar heps)) → Coconut.Phys p)
+  (ref : Coconut.Vec p) (z₀ z₁ : Coconut.Phys p) (c₀ δ₀ div₀ width₀ div₁ width₁ C₂ gain : ℝ)
+  (car : Coconut.qmul body.commit ref (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.carrier) = c₀)
+  (left : Coconut.qmul body.commit ref (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.left) = 0)
+  (right :
+    Coconut.qmul body.commit ref (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.right) = c₀ * Coconut.Stack.encode word)
+  (inactive :
+    ∀ (j : Fin q), Coconut.qmul body.commit ref (L.slot (Coconut.NoPEPostloadRoundedRun.A7.Slot.control j)) = 0)
+  (loading :
+    ∀ (j : Fin s),
+      Coconut.qmul body.commit ref (L.slot (Coconut.NoPEPostloadRoundedRun.A7.Slot.other j)) =
+        if j = pc then c₀ else ↑(Coconut.NoPEPostloadRoundedRun.A7.fixedBit L j) * c₀)
+  (hC₂ : 0 ≤ C₂) (hg : 0 ≤ gain) :
+  have n := word.length;
+  have b₀ := Coconut.NoPEPostload145.rowBits a n I + guard;
+  have b₁ := Coconut.NoPEPostload145.rowBits a n (I + 1) + guard;
+  have B := Coconut.NoPEPostload145.baseBlock D eps K heps;
+  have y₀ :=
+    Coconut.NoPEPostload145.store b₀ div₀ (Coconut.NoPEPostload145.mergedResidual L pc q₀ body.commit A B K z₀);
+  have c₁ := Coconut.NoPEPostload145.referenceScale D body A q₀ eps K y₀;
+  have δ₁ := C₂ * Coconut.NoPEPostload145.rowNoise a n (I + 1) + gain * Coconut.NoPEPostloadRoundedRun.Budget.dyadic b₀;
+  have R₁ := Coconut.NoPEPostload145.mergedResidual L pc q₀ body.commit A B K z₁;
+  have y₁ := Coconut.NoPEPostload145.store b₁ div₁ R₁;
+  have u :=
+    Coconut.Stack.base m ^ n *
+      (12 * Coconut.NoPEPostloadRoundedRun.Budget.dyadic b₀ +
+        4 * (Coconut.NoPEPostload145.mergeGain L pc q₀ body.commit * δ₀) / c₀);
+  have e :=
+    12 * Coconut.NoPEPostloadRoundedRun.Budget.dyadic b₁ +
+      4 * (Coconut.NoPEPostload145.mergeGain L pc q₀ body.commit * δ₁) / c₁;
+  have C := Coconut.NoPEPostload145.initial q₀ word;
+  Coconut.NoPEPostload145.TerminalAccuracy L pc q₀ body.commit A B K z₀ ref c₀ δ₀ div₀ width₀ b₀ →
+    u ≤ Coconut.NoPEPostloadRoundedRun.TargetRow.margin m →
+      Coconut.NoPEPostload145.Before (Coconut.NoPEPostload145.beforeFFN D body hp eps K scalar heps a n guard I x) y₀ z₁
+          (Coconut.NoPEPostloadRoundedRun.Budget.dyadic b₀) (C₂ * Coconut.NoPEPostload145.rowNoise a n (I + 1)) gain →
+        Coconut.NoPEPostload145.mergeGain L pc q₀ body.commit * δ₁ * (↑q + 1) ≤ c₁ / 32 →
+          ↑eps ≤ (↑K * c₁) ^ 2 →
+            Coconut.NoPEPostload145.Upper eps R₁ div₁ width₁ →
+              width₁ ≤ ↑K * c₁ →
+                Coconut.NoPEPostloadRoundedRun.Budget.dyadic b₁ ≤ 1 / 32 →
+                  Coconut.NoPEPostload145.Frame L A C y₀ u (Coconut.NoPEPostloadRoundedRun.Budget.dyadic b₀) ∧
+                    Coconut.NoPEPostload145.Frame L A (Coconut.Machine.step M C) y₁
+                        (u + Coconut.Stack.base m ^ (n + 2) * e) (Coconut.NoPEPostloadRoundedRun.Budget.dyadic b₁) ∧
+                      (1 / 8 ≤ Coconut.NoPEPostload145.read y₀ (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.accept) ↔
+                          q₀ ∈ A) ∧
+                        (1 / 8 ≤
+                            Coconut.NoPEPostload145.read y₁ (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.accept) ↔
+                          (Coconut.Machine.step M C).state ∈ A)
+'Coconut.NoPEPostload145.first_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEPostload145.choose_precision (m D q : ℕ) (Λ M μ C₂ G : ℝ) (eps K : ℚ) (hΛ : 1 ≤ Λ) (hm : 0 ≤ M) (hμ : 0 < μ)
+  (hC₂ : 0 ≤ C₂) (hg : 0 ≤ G) (heps : 0 < eps) (hk : 0 < K) (large : ↑eps ≤ (↑K * μ) ^ 2) :
+  ∃ a b γ ρ, Coconut.NoPEPostload145.Precision m D a b q Λ M μ C₂ G γ ρ eps K
+'Coconut.NoPEPostload145.choose_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEPostload145.paired_history {p r : ℕ} (D : Coconut.SampleSlots.Layout p) (eps K scalar : ℚ) (heps : 0 < eps)
+  (tail : Coconut.CausalNetwork.Network p 2 p r) (a n guard : ℕ)
+  (x :
+    ℕ →
+      Fin (List.length (Coconut.F4FixedFeedbackSchedule.NativeReaders.withTail D eps K scalar heps tail)) →
+        Coconut.Phys p)
+  (i : ℕ) :
+  have past :=
+    Coconut.NoPEPostload145.history (Coconut.F4FixedFeedbackSchedule.NativeReaders.withTail D eps K scalar heps tail) a
+      n guard x i;
+  past.1 1 = past.1 0 ∧ past.2.1 1 = past.2.1 0
+'Coconut.NoPEPostload145.paired_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEPostload145.BudgetPlan.cumulative {m D a b n I : ℕ} {Λ M μ C₂ G γ ρ : ℝ}
+  (plan : Coconut.NoPEPostload145.BudgetPlan m D a b Λ M μ C₂ G γ ρ) (hI : n + 2 ≤ I)
+  (endI : I ≤ n + 2 + D * (n + 1) ^ 8) (guard : ℕ) {δ₀ c₀ : ℝ} (hc₀ : μ ≤ c₀) (hd : 0 ≤ δ₀)
+  (hδ : δ₀ ≤ C₂ * (↑I * Λ ^ I * Coconut.NoPEPostload145.rowNoise a n 0)) (c : ℕ → ℝ) (len : ℕ → ℕ) (t : ℕ)
+  (hc : ∀ j < t, μ ≤ c j) (hlen : ∀ j < t, len j ≤ n + 4 + 2 * j) (hγ : 0 ≤ γ) :
+  have u :=
+    Coconut.Stack.base m ^ n *
+      (12 * Coconut.NoPEPostloadRoundedRun.Budget.dyadic (Coconut.NoPEPostload145.rowBits a n I + guard) +
+        4 * (M * δ₀) / c₀);
+  have δ := fun j =>
+    C₂ * Coconut.NoPEPostload145.rowNoise a n (I + j + 1) +
+      G * Coconut.NoPEPostloadRoundedRun.Budget.dyadic (Coconut.NoPEPostload145.rowBits a n (I + j) + guard);
+  have chargeAt := fun j =>
+    Coconut.Stack.base m ^ len j *
+      (12 * Coconut.NoPEPostloadRoundedRun.Budget.dyadic (Coconut.NoPEPostload145.rowBits a n (I + j + 1) + guard) +
+        4 * (M * δ j) / c j);
+  u + ∑ j ∈ Finset.range t, chargeAt j ≤ γ - γ / 2 * (1 / 2) ^ t ∧ γ - γ / 2 * (1 / 2) ^ t ≤ γ
+'Coconut.NoPEPostload145.BudgetPlan.cumulative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEPostload145.Gated.readout {p q s d m : ℕ} {L : Coconut.NoPEPostloadRoundedRun.A7.Layout p q s}
+  {D : Coconut.SampleSlots.Layout p} {r t : ℕ} {pc : Fin s} (h : ℕ) (fit : Coconut.C7DeployedLayout.Fits d D.base)
+  (pr : Coconut.C7R9Network.Program d r t)
+  (room : Coconut.G2WaitCommit.Room d (Coconut.NoPEPostload145.TargetInsert.size q m) D.base)
+  (slots : Coconut.NoPEPostload145.DeployedSlots D.base L pc)
+  (ll : L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.left = Coconut.C7DeployedLayout.entrySlot D.base 22)
+  (rr : L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.right = Coconut.C7DeployedLayout.entrySlot D.base 23)
+  (M : Coconut.Machine.Program q m) [Nonempty (Fin p ⊕ Fin p)] (q₀ : Fin q) (A : Finset (Fin q)) (hm : 2 ≤ m)
+  (hp : 0 < p) (eps : ℚ) (heps : 0 < eps) (fs : List (List Bool)) (τ C : ℕ) (B : ℝ)
+  (box : 4 + |↑(Coconut.C7SameNetworkBoot.constant fs)| ≤ B)
+  (boot :
+    ∀ (j : ℕ),
+      Coconut.Groups.run
+          (Coconut.G2WaitCommit.fullRows
+            (Coconut.NoPEPostload145.TargetInsert.start h
+              (Coconut.NoPEPostload145.TargetInsert.rows L (Coconut.NoPEPostload145.TargetInsert.live room slots ll rr)
+                (Coconut.NoPEPostload145.TargetInsert.area room) M))
+            fit pr room)
+          (Coconut.InitProtocol.bootState D.base.base (Coconut.C7SameNetworkBoot.constant fs)
+            (Coconut.BosRead.fingerprint j))
+          (Coconut.Initialization.slot D.base.base 0) =
+        1) :
+  have K := ↑(Coconut.G2DeployedParameters.gain eps);
+  have T := Coconut.NoPEPostload145.rawAlphabet D.base;
+  let gs :=
+    Coconut.G2WaitCommit.frontRows
+      (Coconut.NoPEPostload145.TargetInsert.start h
+        (Coconut.NoPEPostload145.TargetInsert.rows L (Coconut.NoPEPostload145.TargetInsert.live room slots ll rr)
+          (Coconut.NoPEPostload145.TargetInsert.area room) M))
+      fit pr room;
+  let bs := Coconut.C7DeployedLayout.network D.base gs eps K heps fs;
+  ∃ μ,
+    0 < μ ∧
+      μ ≤ Coconut.NoPEPostload145.targetFloor D (Coconut.NoPEPostload145.Gated.body h fit pr room slots ll rr M) eps ∧
+        let last :=
+          Coconut.NoPEPostload145.dualLayer L pc q₀
+            (Coconut.NoPEPostload145.Gated.body h fit pr room slots ll rr M).commit A
+            (Coconut.NoPEPostload145.baseBlock D eps K heps) K (Coconut.NoPEPostload145.outputGain eps μ);
+        let base := List.map Coconut.NoPEPostload145.lower bs ++ [last];
+        let model := Coconut.NoPEPostload145.CommonWidth.model base;
+        have guard := Coconut.NoPEStandardWindowRun.guard T model (2 * p);
+        have shape := ⋯;
+        model.length =
+            (Coconut.NoPEPostload145.TargetInsert.start h
+                    (Coconut.NoPEPostload145.TargetInsert.rows L
+                      (Coconut.NoPEPostload145.TargetInsert.live room slots ll rr)
+                      (Coconut.NoPEPostload145.TargetInsert.area room) M)).length +
+                Coconut.G2DeployedParameters.groups pr +
+              5 ∧
+          (∀ b ∈ model, b.bO = 0) ∧
+            (∀ b ∈ model, b.r = Coconut.NoPEPostload145.CommonWidth.width base) ∧
+              ∃ G Λ,
+                1 ≤ G ∧
+                  1 ≤ Λ ∧
+                    ∀ (D₀ : ℕ),
+                      ∃ a b γ ρ,
+                        Coconut.NoPEPostload145.Precision m D₀ a b q Λ
+                            (Coconut.NoPEPostload145.mergeGain L pc q₀
+                              (Coconut.NoPEPostload145.Gated.body h fit pr room slots ll rr M).commit)
+                            μ (max Λ G) G γ ρ eps (Coconut.NoPEPostload145.outputGain eps μ) ∧
+                          ∀ (raw : List Bool) (j : ℕ),
+                            have r_1 := Coconut.NoPEStandardWindowRun.run T model a (2 * p) shape raw;
+                            have n := raw.length;
+                            have word := List.map (Coconut.RobustCodeStackDecode.symbol hm) raw;
+                            have i := n + 2 + j;
+                            Coconut.NoPEStandardWindowRun.Execution a (n + 2) guard
+                                (Coconut.NoPEStandardWindowRun.Cev T model) (Coconut.NoPEStandardWindowRun.noPERadius T)
+                                model r_1.input r_1.output ∧
+                              (j + 1 ≤ D₀ * (n + 1) ^ 8 →
+                                Coconut.NoPEPostload145.Gated.Window
+                                    (Coconut.NoPEPostload145.TargetInsert.start h
+                                      (Coconut.NoPEPostload145.TargetInsert.rows L
+                                        (Coconut.NoPEPostload145.TargetInsert.live room slots ll rr)
+                                        (Coconut.NoPEPostload145.TargetInsert.area room) M))
+                                    room fit pr eps K heps fs raw L pc j τ C B (Coconut.Stack.encode word) →
+                                  (∀ t < i,
+                                      |Coconut.NoPEPostload145.read
+                                            (Coconut.T7FirstLower.Reached.liftVec (r_1.output t))
+                                            (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.accept)| ≤
+                                        1 / 16) ∧
+                                    ∀ (t : ℕ),
+                                      have y := Coconut.T7FirstLower.Reached.liftVec (r_1.output (i + t));
+                                      have C := (Coconut.Machine.step M)^[t] (Coconut.NoPEPostload145.initial q₀ word);
+                                      Coconut.NoPEPostload145.Frame L A C y (Coconut.NoPEPostload145.allowance γ t)
+                                          (Coconut.NoPEPostloadRoundedRun.Budget.dyadic
+                                            (Coconut.NoPEPostload145.rowBits a n (i + t + 1) + guard)) ∧
+                                        Coconut.NoPEPostload145.allowance γ t ≤
+                                            Coconut.NoPEPostloadRoundedRun.TargetRow.margin m ∧
+                                          (1 / 8 ≤
+                                              Coconut.NoPEPostload145.read y
+                                                (L.slot Coconut.NoPEPostloadRoundedRun.A7.Slot.accept) ↔
+                                            C.state ∈ A))
+'Coconut.NoPEPostload145.Gated.readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.T7FirstLog.feedback_incoming {t : ℕ} (w : List Bool) {y : Coconut.T7FirstLog.V} {z : ℝ}
+  (ht : Coconut.T7FirstLog.N w ≤ t) (ho : Coconut.T7FirstLog.Output t y z) : Coconut.T7FirstLog.Incoming w t y z
+'Coconut.T7FirstLog.feedback_incoming' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.T7FirstLog.first_read {w : List Bool} {t : ℕ} {y : Coconut.T7FirstLog.V} {z : ℝ} (c : Coconut.T7FirstLog.Model)
+  (p : Coconut.T7FirstLog.Hist t) (hp : Coconut.T7FirstLog.FirstCache p) (hy : Coconut.T7FirstLog.Incoming w t y z) :
+  |(↑t + 1) * Coconut.T7FirstLog.avg false p y - 1| ≤ 1 / 4096 ∧
+    Coconut.T7FirstLog.FirstCache (Coconut.T7FirstLog.writeCache c w false p y)
+'Coconut.T7FirstLog.first_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.T7FirstLog.first_marker {w : List Bool} {t : ℕ} {y : Coconut.T7FirstLog.V} {z u : ℝ}
+  (hy : Coconut.T7FirstLog.Incoming w t y z) (hu : |(↑t + 1) * u - 1| ≤ 1 / 4096) :
+  Coconut.clip (Coconut.T7FirstLog.gateArg y u) = Coconut.T7FirstLog.mark w t
+'Coconut.T7FirstLog.first_marker' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.T7FirstLog.signed_read {w : List Bool} {t : ℕ} {y : Coconut.T7FirstLog.V} {z k : ℝ}
+  (c : Coconut.T7FirstLog.Model) (q : Coconut.T7FirstLog.Hist t) (hq : Coconut.T7FirstLog.SecondCache w q)
+  (hy : Coconut.T7FirstLog.Incoming w t y z) (hk : 1 ≤ k) (hk' : k ≤ 3) :
+  have a :=
+    k •
+      Coconut.pair
+        (Coconut.T7FirstLog.frame (Coconut.T7FirstLog.slot y 1 / Coconut.T7FirstLog.slot y 0)
+          (Coconut.T7FirstLog.slot y 2 / Coconut.T7FirstLog.slot y 0) (Coconut.T7FirstLog.mark w t));
+  have v := Coconut.T7FirstLog.avg true q a;
+  |v| ≤ 4 ∧
+    Coconut.T7FirstLog.SecondCache w (Coconut.T7FirstLog.writeCache c w true q a) ∧
+      (Coconut.T7FirstLog.N w ≤ t + 1 →
+        (Coconut.T7FirstLower.FIRST w → 1 / 2 ≤ (↑t + 1) * v) ∧
+          (¬Coconut.T7FirstLower.FIRST w → (↑t + 1) * v ≤ -1 / 16))
+'Coconut.T7FirstLog.signed_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.T7FirstLog.feedback_step {t : ℕ} {x z k v : ℝ} (hx : |x - z| ≤ 4 * Coconut.T7FirstLog.budget t) (hk : 1 ≤ k)
+  (hk' : k ≤ 3) :
+  (1 / 2 ≤ (↑t + 1) * v → min 1 (2 * z + 1 / (8 * (↑t + 1))) ≤ Coconut.clip (2 * x + v / k)) ∧
+    ((↑t + 1) * v ≤ -1 / 16 → z = 0 → Coconut.clip (2 * x + v / k) = 0)
+'Coconut.T7FirstLog.feedback_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.T7FirstLog.amplification (c : Coconut.T7FirstLog.Model) (w : List Bool) (s : ℕ) :
+  ∃ z,
+    Coconut.T7FirstLog.Output (Coconut.T7FirstLog.N w + s)
+        (Coconut.T7FirstLog.run c w (Coconut.T7FirstLog.N w + s)).hidden z ∧
+      (Coconut.T7FirstLower.FIRST w → min 1 (2 ^ s / (8 * ↑(Coconut.T7FirstLog.N w))) ≤ z) ∧
+        (¬Coconut.T7FirstLower.FIRST w → z = 0)
+'Coconut.T7FirstLog.amplification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.T7FirstLog.deadline (n : ℕ) : Coconut.T7FirstLog.bound n ≤ n + 4
+'Coconut.T7FirstLog.deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.T7FirstLog.stored_frozen {a : ℕ} {c : Coconut.T7FirstLog.Config} (R : Coconut.T7FirstLog.SharedRun c a)
+  (D : Coconut.T7FirstLog.Witnesses R) (w : List Bool) (t k : ℕ) (d : Bool) (u : Fin 2) (j : Fin t) :
+  Coconut.T7FirstLog.history (Coconut.T7FirstLog.storedTrace R D w (t + k)) d u (Fin.castAdd k j) =
+    Coconut.T7FirstLog.history (Coconut.T7FirstLog.storedTrace R D w t) d u j
+'Coconut.T7FirstLog.stored_frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.T7FirstLog.stored_comparison (c : Coconut.T7FirstLog.Config) :
+  ∃ a₀,
+    16 ≤ a₀ ∧
+      ∀ a ≥ a₀,
+        ∀ (R : Coconut.T7FirstLog.SharedRun c a) (D : Coconut.T7FirstLog.Witnesses R),
+          Coconut.T7FirstLog.LocalComparison c 16 (Coconut.T7FirstLog.storedTrace R D)
+'Coconut.T7FirstLog.stored_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.T7FirstLog.reached_first_log (c : Coconut.T7FirstLog.Config) :
+  ∃ a₀,
+    16 ≤ a₀ ∧
+      ∀ a ≥ a₀,
+        ∀ (g : ℕ) (R : Coconut.T7FirstLog.RationalRun c a g),
+          Coconut.T7FirstLog.logSpec (Coconut.T7FirstLower.Reached.readout R (Sum.inl 1))
+'Coconut.T7FirstLog.reached_first_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.T7FirstLog.fixed_two_comparison (c : Coconut.T7FirstLog.Config) :
+  ∃ a₀,
+    16 ≤ a₀ ∧
+      ∀ a ≥ a₀,
+        Coconut.T7FirstLog.LocalComparison c 16 (Coconut.T7FirstLog.fixedTrace c a) ∧
+          Coconut.T7FirstLog.logSpec (Coconut.T7FirstLog.fixedReadout c a)
+'Coconut.T7FirstLog.fixed_two_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.T7StandardFirst.Model.eos {ι : Type} [Fintype ι] {eps : ℚ} (M : Coconut.T7StandardFirst.Model ι eps)
+  [Nonempty ι] (w : List Bool) : M.window w 0 = true ↔ M.high ≤ (M.run w).output (w.length + 1) M.coord
+'Coconut.T7StandardFirst.Model.eos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.T7StandardFirst.Model.at_threshold {ι : Type} [Fintype ι] {eps : ℚ} (M : Coconut.T7StandardFirst.Model ι eps)
+  [Nonempty ι] (w : List Bool) (s : ℕ) (h : M.stored w s = M.high) : M.bit w s = true ∧ M.window w s = true
+'Coconut.T7StandardFirst.Model.at_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.T7StandardFirst.upper (c : Coconut.T7FirstLog.Config) :
+  ∃ a₀, ∃ (h₀ : 16 ≤ a₀), ∀ (a : ℕ) (ha : a₀ ≤ a), Coconut.T7StandardFirst.Upper (Coconut.T7StandardFirst.witness c a ⋯)
+'Coconut.T7StandardFirst.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.T7StandardFirst.theorem7_nope (eps : ℚ) (he : 0 < eps) :
+  (∃ a,
+      ∃ (ha : 0 < a), Coconut.T7StandardFirst.Upper (Coconut.T7StandardFirst.witness { eps := eps, pos := he } a ha)) ∧
+    ∀ {κ : Type} [inst : Fintype κ] [inst_1 : Nonempty κ] (M : Coconut.T7StandardFirst.Model κ eps)
+      (D : Option (ℕ → ℕ)), M.Recognizes D → Coconut.T7StandardFirst.Lower M D
+'Coconut.T7StandardFirst.theorem7_nope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEPrefixToK.oldKV_grid {ι : Type} [Fintype ι] {a N g i : ℕ} {B : Coconut.T7FirstLower.Layer ι} {last : Bool}
+  {x : ℕ → ι → ℚ} (c : Coconut.T7FirstLower.Reached.Block a N g B last x) (j : Fin B.H) (t : Fin i) :
+  Coconut.NoPEPrefixToK.oldKV c i j t =
+    Coconut.NoPEPrefixToK.birthKV a N g (↑t) (B.heads j) (Coconut.T7FirstLower.Reached.liftVec (x ↑t))
+'Coconut.NoPEPrefixToK.oldKV_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.NoPEPrefixToK.prefix_to_K {ι : Type} [Fintype ι] [Nonempty ι] (T : Coconut.T7FirstLower.Reached.Alphabet ι)
+  (pre : List (Coconut.T7FirstLower.Layer ι)) (L : Coconut.T7FirstLower.Layer ι) :
+  ∃ G,
+    1 ≤ G ∧
+      ∀ (a : ℕ) (w : List Bool) (i : ℕ),
+        w.length + 2 ≤ i →
+          Coconut.T7FirstLower.Near (Coconut.NoPEPrefixToK.z T pre L a w i)
+              (Coconut.NoPEPrefixToK.f T pre L a w i (Coconut.NoPEPrefixToK.old T pre L a w i))
+              (G * Coconut.T7FirstLower.rowError a (w.length + 2) i) ∧
+            ∀ unit ≤ 1,
+              ∀ (y : ι → ℝ),
+                Coconut.T7FirstLower.Near (Coconut.NoPEPrefixToK.old T pre L a w i) y unit →
+                  Coconut.T7FirstLower.Near
+                    (Coconut.NoPEPrefixToK.f T pre L a w i (Coconut.NoPEPrefixToK.old T pre L a w i))
+                    (Coconut.NoPEPrefixToK.f T pre L a w i y) (G * unit)
+'Coconut.NoPEPrefixToK.prefix_to_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PEJ3WeightBitCost.retained_horner_bit_budget (a : ℤ) (D M m L : ℕ) (hm : m ≤ M) (hD : 0 < D)
+  (hd : D ≤ 2 ^ L) (ha : a.natAbs ≤ 2 ^ L) :
+  have score := CoconutDecember.PEJ3ScoreBitInput.encodeSigned a;
+  match CoconutDecember.PEJ3WeightBitCost.retainedBits D M m with
+  | (seed, coeffs) =>
+    CoconutDecember.PEJ3ScoreBitInput.decodeSigned (CoconutDecember.PEJ3WeightBitCost.scanBits score seed coeffs) =
+        (CoconutDecember.PEJ3WeightHornerMeter.fromTable a (M - m)
+            (CoconutDecember.PEJ3WeightHornerMeter.table D M)).1 ∧
+      CoconutDecember.PEJ3WeightBitCost.scanBitsScans score seed coeffs ≤
+        m * CoconutDecember.PEJ3WeightBitCost.stageBudget (L + 1) (CoconutDecember.PEJ3TaylorBits.prefixBits L M + 1)
+'CoconutDecember.PEJ3WeightBitCost.retained_horner_bit_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CoconutDecember.PEJ3WeightBitCost.replay_bit_budget (b D M L : ℕ)
+  (words : List CoconutDecember.PEJ3ScoreBitInput.SignedWord) (hM : 6 * b + 2 ≤ M) (hD : 0 < D) (hd : D ≤ 2 ^ L)
+  (ha : ∀ word ∈ words, (CoconutDecember.PEJ3ScoreBitInput.decodeSigned word).natAbs ≤ 2 ^ L)
+  (hneg : ∀ word ∈ words, CoconutDecember.PEJ3ScoreBitInput.decodeSigned word ≤ 0)
+  {out : CoconutDecember.PEJ3PhysicalWeightStream.Result}
+  (hrun :
+    CoconutDecember.PEJ3PhysicalWeightStream.replay b D M
+        {
+          left :=
+            (CoconutDecember.PEJ3ScoreTape.encodeRows words ++ [CoconutDecember.PEJ3ScoreTape.Cell.endRows]).reverse,
+          right := [] } =
+      some out) :
+  have T := CoconutDecember.PEJ3PhysicalWeightStream.taylorRows b D words;
+  CoconutDecember.PEJ3WeightBitCost.coveredReplayScans b D M words out ≤
+    2 * (CoconutDecember.PEJ3ScoreTape.encodeRows words).length + 1 +
+              (CoconutDecember.PEJ3PhysicalWeightStream.frameWeights out.stream.weights).length +
+            1 +
+          T * (M + 1) +
+        M * CoconutDecember.PEJ3WeightBitCost.tableBudget L M +
+      T *
+        ((6 * b + 2) *
+          CoconutDecember.PEJ3WeightBitCost.stageBudget (L + 1) (CoconutDecember.PEJ3TaylorBits.prefixBits L M + 1))
+'CoconutDecember.PEJ3WeightBitCost.replay_bit_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PEJ3WeightBitCost.weight_clip_width_cost (b D M L : ℕ) (a : ℤ) (hM : 6 * b + 2 ≤ M) (hD : 0 < D)
+  (hd : D ≤ 2 ^ L) (ha : a.natAbs ≤ 2 ^ L) :
+  have cap := CoconutDecember.PEJ3WeightEncode.encode (CoconutDecember.PEJ3TaylorBits.commonDen D M);
+  match CoconutDecember.PEJ3WeightBitCost.retainedBits D M (6 * b + 2) with
+  | (seed, coeffs) =>
+    CoconutDecember.PEJ3WeightBitCost.clipBitsScans cap
+        (CoconutDecember.PEJ3WeightBitCost.scanBits (CoconutDecember.PEJ3ScoreBitInput.encodeSigned a) seed coeffs) ≤
+      CoconutDecember.PEJ3TaylorBits.prefixBits L M + 4
+'CoconutDecember.PEJ3WeightBitCost.weight_clip_width_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PEJ3WeightBitCost.replay_arithmetic_budget (b D M L : ℕ)
+  (words : List CoconutDecember.PEJ3ScoreBitInput.SignedWord) (hM : 6 * b + 2 ≤ M) (hD : 0 < D) (hd : D ≤ 2 ^ L)
+  (ha : ∀ word ∈ words, (CoconutDecember.PEJ3ScoreBitInput.decodeSigned word).natAbs ≤ 2 ^ L)
+  (hneg : ∀ word ∈ words, CoconutDecember.PEJ3ScoreBitInput.decodeSigned word ≤ 0)
+  {out : CoconutDecember.PEJ3PhysicalWeightStream.Result}
+  (hrun :
+    CoconutDecember.PEJ3PhysicalWeightStream.replay b D M
+        {
+          left :=
+            (CoconutDecember.PEJ3ScoreTape.encodeRows words ++ [CoconutDecember.PEJ3ScoreTape.Cell.endRows]).reverse,
+          right := [] } =
+      some out) :
+  have T := CoconutDecember.PEJ3PhysicalWeightStream.taylorRows b D words;
+  CoconutDecember.PEJ3WeightBitCost.coveredReplayScans b D M words out +
+      (List.map (CoconutDecember.PEJ3WeightBitCost.branchClipScans b D M) words).sum ≤
+    2 * (CoconutDecember.PEJ3ScoreTape.encodeRows words).length + 1 +
+                  words.length * (CoconutDecember.PEJ3TaylorBits.denominatorBits L M + 3) +
+                1 +
+              T * (M + 1) +
+            M * CoconutDecember.PEJ3WeightBitCost.tableBudget L M +
+          T *
+            ((6 * b + 2) *
+              CoconutDecember.PEJ3WeightBitCost.stageBudget (L + 1)
+                (CoconutDecember.PEJ3TaylorBits.prefixBits L M + 1)) +
+        words.length * (2 * (L + 1) + Nat.clog 2 (M + 1) + 3) +
+      T * (CoconutDecember.PEJ3TaylorBits.prefixBits L M + 4)
+'CoconutDecember.PEJ3WeightBitCost.replay_arithmetic_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PEJ5KVSavedError.runOnline_cache_persists {d L : ℕ} (net : Fin L → CoconutDecember.I4.LayerWeights d)
+  (radii : ℕ → Fin L → ℚ) (bias : (j : Fin L) → CoconutDecember.I4.LayerBiases (net j)) (eps : ℚ) (pe : Bool)
+  (a k0 len dmax : ℕ) (inputs : ℕ → CoconutDecember.PEJ5KVOnline.Input d) {s t : ℕ} (hst : s ≤ t)
+  {earlier : CoconutDecember.PEJ5KVOnline.State net s} {later : CoconutDecember.PEJ5KVOnline.State net t}
+  (hearly : CoconutDecember.PEJ5KVOnline.runOnline net radii bias eps pe a k0 len dmax inputs s = some earlier)
+  (hlate : CoconutDecember.PEJ5KVOnline.runOnline net radii bias eps pe a k0 len dmax inputs t = some later) (j : Fin L)
+  (h : Fin (net j).headCount) (i : Fin s) :
+  later.cache j h (Fin.castLE hst i) = earlier.cache j h i ∧ later.birth j h (Fin.castLE hst i) = earlier.birth j h i
+'CoconutDecember.PEJ5KVSavedError.runOnline_cache_persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PEJ5KVSavedError.runOnline_savedKV_error {d L : ℕ} (net : Fin L → CoconutDecember.I4.LayerWeights d)
+  (radii : ℕ → Fin L → ℚ) (bias : (j : Fin L) → CoconutDecember.I4.LayerBiases (net j)) (eps : ℚ) (pe : Bool)
+  (a k0 len dmax : ℕ) (inputs : ℕ → CoconutDecember.PEJ5KVOnline.Input d) [NeZero d] {b t : ℕ} (hbt : b < t)
+  {before : CoconutDecember.PEJ5KVOnline.State net b} {later : CoconutDecember.PEJ5KVOnline.State net t} {x : Fin d → ℚ}
+  (hbefore : CoconutDecember.PEJ5KVOnline.runOnline net radii bias eps pe a k0 len dmax inputs b = some before)
+  (hlate : CoconutDecember.PEJ5KVOnline.runOnline net radii bias eps pe a k0 len dmax inputs t = some later)
+  (hinput : (inputs b).prepare before.hidden = some x) (heps : 0 < eps) (hR : ∀ (j : Fin L), 0 ≤ radii b j)
+  (hmax : d ≤ dmax) (hds : ∀ (j : Fin L) (h : Fin (net j).headCount), 0 < ((net j).heads h).qkDim)
+  (hkmax : ∀ (j : Fin L) (h : Fin (net j).headCount), ((net j).heads h).qkDim ≤ dmax)
+  (hvmax : ∀ (j : Fin L) (h : Fin (net j).headCount), ((net j).heads h).valueDim ≤ dmax)
+  (hx :
+    ∀ (j : Fin L),
+      ‖CoconutDecember.I10.realVector
+            (CoconutDecember.PEJ5KVRow.referencePrefix net (radii b) bias eps pe a k0 len dmax before.cache x ↑j
+                ⋯).hidden‖ ≤
+        ↑(radii b j))
+  (hy :
+    ∀ (j : Fin L),
+      ‖CoconutDecember.PEJ5KVRow.exactPrefix net bias (↑eps) before.cache (CoconutDecember.I10.realVector x) ↑j ⋯‖ ≤
+        ↑(radii b j))
+  (hK :
+    ∀ (j : Fin L) (h : Fin (net j).headCount) (i : Fin b),
+      ‖CoconutDecember.I10.realVector (before.cache j h i).key‖ ≤ ↑(((net j).heads h).bounds (radii b j)).K)
+  (hV :
+    ∀ (j : Fin L) (h : Fin (net j).headCount) (i : Fin b),
+      ‖CoconutDecember.I10.realVector (before.cache j h i).value‖ ≤ ↑(((net j).heads h).bounds (radii b j)).V)
+  (j : Fin L) (h : Fin (net j).headCount) :
+  have slot := ⟨b, hbt⟩;
+  have η :=
+    if pe = true then ↑(CoconutDecember.J5.rowUnit (CoconutDecember.J5.rowPrecision a k0 len (b + 1))) / 2
+    else ↑(CoconutDecember.J5.rowUnit (CoconutDecember.J5.rowPrecision a k0 len (b + 1)));
+  let W := (net j).heads h;
+  have y :=
+    (CoconutDecember.PEJ5KVRow.exactPrefix net bias (↑eps) before.cache (CoconutDecember.I10.realVector x) ↑j ⋯).ofLp;
+  have saved := later.cache j h slot;
+  later.birth j h slot = CoconutDecember.PEJ5KVOnline.currentBirth (radii b) eps pe a k0 len dmax b j ∧
+    dist (CoconutDecember.I10.realVector saved.key) (CoconutDecember.I4.affineProjection W.WK W.bK y) ≤ η ∧
+      dist (CoconutDecember.I10.realVector saved.value) (CoconutDecember.I4.affineProjection W.WV W.bV y) ≤ η
+'CoconutDecember.PEJ5KVSavedError.runOnline_savedKV_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PEJ6QuadraticWindowGain.windowGain_eq_J10 {d L : ℕ} (net : Fin L → CoconutDecember.I4.LayerWeights d)
+  (eps : ℚ) (baseline : Fin L → ℚ) (J : ℕ) :
+  CoconutDecember.PEJ6QuadraticWindowGain.windowGain net eps baseline J =
+    max 2 ⌈↑(CoconutDecember.PEJ6QuadraticWindowGain.windowCoefficient net eps baseline) * ↑(J + 1) ^ 2⌉₊
+'CoconutDecember.PEJ6QuadraticWindowGain.windowGain_eq_J10' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PEJ6QuadraticWindowGain.windowGain_le_quadratic {d L : ℕ}
+  (net : Fin L → CoconutDecember.I4.LayerWeights d) (eps : ℚ) (baseline : Fin L → ℚ) (J : ℕ) :
+  CoconutDecember.PEJ6QuadraticWindowGain.windowGain net eps baseline J ≤
+    max 2 ⌈CoconutDecember.PEJ6QuadraticWindowGain.windowCoefficient net eps baseline⌉₊ * (J + 1) ^ 2
+'CoconutDecember.PEJ6QuadraticWindowGain.windowGain_le_quadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CoconutDecember.PEJ6QuadraticWindowGain.runOnline_trajectory_error_windowGain {d L : ℕ} [NeZero d]
+  {net : Fin L → CoconutDecember.I4.LayerWeights d} (p : CoconutDecember.PEJ6OnlineTrajectoryError.Program net)
+  (baseline : Fin L → ℚ) (J : ℕ) {η : ℝ} (first : ∃ x, p.mode 0 = CoconutDecember.PEJ6OnlineTrajectoryError.Mode.raw x)
+  (hη : 0 ≤ η) (heps : 0 < p.eps) (hmax : d ≤ p.dmax) (hbase : ∀ (j : Fin L), 0 ≤ baseline j)
+  (hR : ∀ i < J, ∀ (j : Fin L), 0 ≤ p.radii i j)
+  (hwithin : ∀ i < J, ∀ (j : Fin L), p.radii i j ≤ CoconutDecember.PEJ6QuadraticWindowGain.windowRadius baseline J j)
+  (hwidth : ∀ (j : Fin L) (h : Fin (net j).headCount), 0 < ((net j).heads h).qkDim)
+  (hkmax : ∀ (j : Fin L) (h : Fin (net j).headCount), ((net j).heads h).qkDim ≤ p.dmax)
+  (hvmax : ∀ (j : Fin L) (h : Fin (net j).headCount), ((net j).heads h).valueDim ≤ p.dmax)
+  (hradii : CoconutDecember.PEJ6OnlineTrajectoryError.WindowRadii p J)
+  (hshift :
+    ∀ i < J,
+      ↑(CoconutDecember.PEJ6QuadraticWindowGain.windowGain net p.eps baseline J) *
+          CoconutDecember.PEJ6OnlineTrajectoryError.positionError p i ≤
+        if p.pe = true then ↑(CoconutDecember.J5.rowUnit (CoconutDecember.J5.rowPrecision p.a p.k0 p.len (i + 1))) / 2
+        else 0)
+  (hbudget : ∀ i < J, ↑(CoconutDecember.J5.rowUnit (CoconutDecember.J5.rowPrecision p.a p.k0 p.len (i + 1))) ≤ η)
+  (i : ℕ) (hi : i ≤ J) :
+  ∃ num ideal,
+    CoconutDecember.PEJ6OnlineTrajectoryError.numericRun p i = some num ∧
+      CoconutDecember.PEJ6OnlineTrajectoryError.idealRun p i = some ideal ∧
+        CoconutDecember.PEJ6OnlineTrajectoryError.RecordClose
+          (↑J * ↑(CoconutDecember.PEJ6QuadraticWindowGain.windowGain net p.eps baseline J) ^ J * η) num ideal
+'CoconutDecember.PEJ6QuadraticWindowGain.runOnline_trajectory_error_windowGain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CoconutDecember.PEJ6CertifiedPositionWindow.certifiedWindow_logBits_le {d L : ℕ}
+  {net : Fin L → CoconutDecember.I4.LayerWeights d}
+  (model : CoconutDecember.PEJ6CertifiedPositionWindow.WindowModel net) (J i : ℕ) :
+  CoconutDecember.PEJ6CertifiedPositionWindow.certifiedWindow_logBits model J i ≤
+    CoconutDecember.PEJ6CertifiedPositionWindow.windowRowPrecision model i +
+      (Nat.clog 2 (2 * CoconutDecember.PEJ6CertifiedPositionWindow.positionCoefficient net model.eps model.baseline) +
+        3 * Nat.clog 2 (J + 1))
+'CoconutDecember.PEJ6CertifiedPositionWindow.certifiedWindow_logBits_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CoconutDecember.PEJ6CertifiedPositionWindow.certifiedWindow_position_halfBudget {d L : ℕ}
+  {net : Fin L → CoconutDecember.I4.LayerWeights d}
+  (model : CoconutDecember.PEJ6CertifiedPositionWindow.WindowModel net) (B : ℚ) (hB : 1 < B) (J i : ℕ) (hi : i < J) :
+  ↑(CoconutDecember.PEJ6QuadraticWindowGain.windowGain net model.eps model.baseline J) *
+      CoconutDecember.PEJ6OnlineTrajectoryError.positionError
+        (CoconutDecember.PEJ6CertifiedPositionWindow.certifiedWindowProgram model B hB J) i ≤
+    ↑(CoconutDecember.J5.rowUnit (CoconutDecember.PEJ6CertifiedPositionWindow.windowRowPrecision model i)) / 2
+'CoconutDecember.PEJ6CertifiedPositionWindow.certifiedWindow_position_halfBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CoconutDecember.PEJ6CertifiedPositionWindow.runOnline_certifiedPositionWindow_error {d L : ℕ}
+  {net : Fin L → CoconutDecember.I4.LayerWeights d}
+  (model : CoconutDecember.PEJ6CertifiedPositionWindow.WindowModel net) (B : ℚ) (hB : 1 < B) [NeZero d] (J : ℕ) {η : ℝ}
+  (first : ∃ x, model.mode 0 = CoconutDecember.PEJ6OnlineTrajectoryError.Mode.raw x) (hη : 0 ≤ η) (heps : 0 < model.eps)
+  (hmax : d ≤ model.dmax) (hbase : ∀ (j : Fin L), 0 ≤ model.baseline j)
+  (hwidth : ∀ (j : Fin L) (h : Fin (net j).headCount), 0 < ((net j).heads h).qkDim)
+  (hkmax : ∀ (j : Fin L) (h : Fin (net j).headCount), ((net j).heads h).qkDim ≤ model.dmax)
+  (hvmax : ∀ (j : Fin L) (h : Fin (net j).headCount), ((net j).heads h).valueDim ≤ model.dmax)
+  (hradii :
+    CoconutDecember.PEJ6OnlineTrajectoryError.WindowRadii
+      (CoconutDecember.PEJ6CertifiedPositionWindow.certifiedWindowProgram model B hB J) J)
+  (hbudget :
+    ∀ i < J, ↑(CoconutDecember.J5.rowUnit (CoconutDecember.PEJ6CertifiedPositionWindow.windowRowPrecision model i)) ≤ η)
+  (i : ℕ) (hi : i ≤ J) :
+  ∃ num ideal,
+    CoconutDecember.PEJ6CertifiedPositionWindow.runCertifiedWindow model B hB J i = some num ∧
+      CoconutDecember.PEJ6OnlineTrajectoryError.idealRun
+            (CoconutDecember.PEJ6CertifiedPositionWindow.certifiedWindowProgram model B hB J) i =
+          some ideal ∧
+        CoconutDecember.PEJ6OnlineTrajectoryError.RecordClose
+          (↑J * ↑(CoconutDecember.PEJ6QuadraticWindowGain.windowGain net model.eps model.baseline J) ^ J * η) num ideal
+'CoconutDecember.PEJ6CertifiedPositionWindow.runOnline_certifiedPositionWindow_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CoconutDecember.PEJ6StandardOnlineTrajectory.standard_commonPrefix {d L vocab : ℕ}
+  {net : Fin L → CoconutDecember.I4.LayerWeights d}
+  (model : CoconutDecember.PEJ6StandardOnlineTrajectory.StandardModel net vocab) (B : ℚ) (hB : 1 < B) (J K t : ℕ)
+  (hJ : t ≤ J) (hK : t ≤ K) :
+  CoconutDecember.PEJ6StandardOnlineTrajectory.observeStandard model B hB J t hJ =
+    CoconutDecember.PEJ6StandardOnlineTrajectory.observeStandard model B hB K t hK
+'CoconutDecember.PEJ6StandardOnlineTrajectory.standard_commonPrefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CoconutDecember.PEJ6StandardOnlineTrajectory.standard_cache_persists {d L vocab : ℕ}
+  {net : Fin L → CoconutDecember.I4.LayerWeights d}
+  (model : CoconutDecember.PEJ6StandardOnlineTrajectory.StandardModel net vocab) (B : ℚ) (hB : 1 < B) {s t : ℕ}
+  (hst : s ≤ t) {early : CoconutDecember.PEJ5KVOnline.State net s} {later : CoconutDecember.PEJ5KVOnline.State net t}
+  (hearly : CoconutDecember.PEJ6StandardOnlineTrajectory.runStandardOnline model B hB s = some early)
+  (hlater : CoconutDecember.PEJ6StandardOnlineTrajectory.runStandardOnline model B hB t = some later) (j : Fin L)
+  (h : Fin (net j).headCount) (i : Fin s) :
+  later.cache j h (Fin.castLE hst i) = early.cache j h i ∧ later.birth j h (Fin.castLE hst i) = early.birth j h i
+'CoconutDecember.PEJ6StandardOnlineTrajectory.standard_cache_persists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CoconutDecember.PEJ6StandardOnlineTrajectory.standard_position_halfBudget {d L vocab : ℕ}
+  {net : Fin L → CoconutDecember.I4.LayerWeights d}
+  (model : CoconutDecember.PEJ6StandardOnlineTrajectory.StandardModel net vocab) (B : ℚ) (hB : 1 < B) (i : ℕ) :
+  ↑(CoconutDecember.PEJ6QuadraticWindowGain.windowGain net model.eps
+          (CoconutDecember.PEJ6StandardOnlineTrajectory.standardBaseline model B) (i + 1)) *
+      CoconutDecember.PEJ6OnlineTrajectoryError.positionError
+        (CoconutDecember.PEJ6StandardOnlineTrajectory.standardProgram model B hB) i ≤
+    ↑(CoconutDecember.J5.rowUnit (CoconutDecember.J5.rowPrecision model.a model.k0 model.len (i + 1))) / 2
+'CoconutDecember.PEJ6StandardOnlineTrajectory.standard_position_halfBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CoconutDecember.PEJ6StandardOnlineTrajectory.standard_logBits_le {d L vocab : ℕ}
+  {net : Fin L → CoconutDecember.I4.LayerWeights d}
+  (model : CoconutDecember.PEJ6StandardOnlineTrajectory.StandardModel net vocab) (B : ℚ) (i : ℕ) :
+  CoconutDecember.PEJ6CertifiedPositionWindow.certifiedWindow_logBits
+      (CoconutDecember.PEJ6StandardOnlineTrajectory.offsetModel✝ model B) (i + 1) i ≤
+    CoconutDecember.J5.rowPrecision model.a model.k0 model.len (i + 1) +
+      (Nat.clog 2
+          (2 *
+            CoconutDecember.PEJ6CertifiedPositionWindow.positionCoefficient net model.eps
+              (CoconutDecember.PEJ6StandardOnlineTrajectory.standardBaseline model B)) +
+        3 * Nat.clog 2 (i + 2))
+'CoconutDecember.PEJ6StandardOnlineTrajectory.standard_logBits_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CoconutDecember.PEJ6StandardOnlineTrajectory.standard_trajectory_step_error {d L vocab : ℕ}
+  {net : Fin L → CoconutDecember.I4.LayerWeights d}
+  (model : CoconutDecember.PEJ6StandardOnlineTrajectory.StandardModel net vocab) (B : ℚ) (hB : 1 < B) [NeZero d]
+  {J i : ℕ} (hi : i < J) {E : ℝ} (hE : 0 ≤ E) (hL : 0 < L) (ha : 0 < model.a) (heps : 0 < model.eps)
+  (hmax : d ≤ model.dmax) (hwidth : ∀ (j : Fin L) (h : Fin (net j).headCount), 0 < ((net j).heads h).qkDim)
+  (hkmax : ∀ (j : Fin L) (h : Fin (net j).headCount), ((net j).heads h).qkDim ≤ model.dmax)
+  (hvmax : ∀ (j : Fin L) (h : Fin (net j).headCount), ((net j).heads h).valueDim ≤ model.dmax)
+  {num : CoconutDecember.PEJ5KVOnline.State net i} {next : CoconutDecember.PEJ5KVOnline.State net (i + 1)}
+  {ideal : CoconutDecember.PEJ6OnlineTrajectoryError.RealState net i}
+  (hnum : CoconutDecember.PEJ6StandardOnlineTrajectory.runStandardOnline model B hB i = some num)
+  (hnext : CoconutDecember.PEJ6StandardOnlineTrajectory.runStandardOnline model B hB (i + 1) = some next)
+  (hideal :
+    CoconutDecember.PEJ6OnlineTrajectoryError.idealRun
+        (CoconutDecember.PEJ6StandardOnlineTrajectory.standardProgram model B hB) i =
+      some ideal)
+  (hclose : CoconutDecember.PEJ6OnlineTrajectoryError.RecordClose E num ideal) :
+  ∃ idealNext,
+    CoconutDecember.PEJ6OnlineTrajectoryError.idealStep
+          (CoconutDecember.PEJ6StandardOnlineTrajectory.standardProgram model B hB) ideal =
+        some idealNext ∧
+      CoconutDecember.PEJ6OnlineTrajectoryError.RecordClose
+        (↑(CoconutDecember.PEJ6QuadraticWindowGain.windowGain net model.eps
+                (CoconutDecember.PEJ6StandardOnlineTrajectory.standardBaseline model B) J) *
+            E +
+          ↑(CoconutDecember.J5.rowUnit (CoconutDecember.J5.rowPrecision model.a model.k0 model.len (i + 1))))
+        next idealNext
+'CoconutDecember.PEJ6StandardOnlineTrajectory.standard_trajectory_step_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CoconutDecember.PEJ6StandardOnlineTrajectory.runStandardOnline_trajectory_error {d L vocab : ℕ}
+  {net : Fin L → CoconutDecember.I4.LayerWeights d}
+  (model : CoconutDecember.PEJ6StandardOnlineTrajectory.StandardModel net vocab) (B : ℚ) (hB : 1 < B) [NeZero d] (J : ℕ)
+  (first : ∃ tok, model.rows 0 = some tok) (hL : 0 < L) (ha : 0 < model.a) (heps : 0 < model.eps)
+  (hmax : d ≤ model.dmax) (hwidth : ∀ (j : Fin L) (h : Fin (net j).headCount), 0 < ((net j).heads h).qkDim)
+  (hkmax : ∀ (j : Fin L) (h : Fin (net j).headCount), ((net j).heads h).qkDim ≤ model.dmax)
+  (hvmax : ∀ (j : Fin L) (h : Fin (net j).headCount), ((net j).heads h).valueDim ≤ model.dmax) (i : ℕ) (hi : i ≤ J) :
+  ∃ num ideal,
+    CoconutDecember.PEJ6StandardOnlineTrajectory.runStandardOnline model B hB i = some num ∧
+      CoconutDecember.PEJ6OnlineTrajectoryError.idealRun
+            (CoconutDecember.PEJ6StandardOnlineTrajectory.standardProgram model B hB) i =
+          some ideal ∧
+        CoconutDecember.PEJ6OnlineTrajectoryError.RecordClose
+          (↑J *
+              ↑(CoconutDecember.PEJ6QuadraticWindowGain.windowGain net model.eps
+                    (CoconutDecember.PEJ6StandardOnlineTrajectory.standardBaseline model B) J) ^
+                J *
+            ↑(CoconutDecember.J5.rowUnit (CoconutDecember.J5.rowPrecision model.a model.k0 model.len 1)))
+          num ideal
+'CoconutDecember.PEJ6StandardOnlineTrajectory.runStandardOnline_trajectory_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CoconutDecember.PaperWindowClosure.theorem5_timed {eps : ℚ} {d l : ℕ} {net : Fin l → CoconutDecember.I4.LayerWeights d}
+  (cfg : CoconutDecember.PEJ5WindowMachineTime.Recognizer net)
+  (ok : CoconutDecember.T5UniformSingleTape.Admissible cfg eps) :
+  ∃ R c,
+    CoconutDecember.T5UniformSingleTape.BitRuns cfg R c ∧
+      CoconutDecember.T5UniformSingleTape.EighthRuns cfg R (CoconutDecember.T5UniformSingleTape.eighthFactor cfg.a c) ∧
+        ∃ q k M b,
+          CoconutDecember.PET2Polytime.WellFormed M ∧
+            ∀ (w : List Bool) (H : ℕ),
+              ∃
+                m ≤
+                  b *
+                    ((w.length + 2) ^ CoconutDecember.PEJ5WindowMachineTime.Schedule145.exponent cfg.encoding + H) ^ 16,
+                CoconutDecember.T5UniformSingleTape.CleanHalt M (CoconutDecember.T5UniformSingleTape.pairWord w H) m
+                    (CoconutDecember.T5UniformSingleTape.windowBit cfg w H) ∧
+                  (CoconutDecember.T5UniformSingleTape.windowBit cfg w H = true ↔
+                    ∃ s ≤ H, CoconutDecember.T5UniformSingleTape.Observed cfg w s)
+'CoconutDecember.PaperWindowClosure.theorem5_timed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PERunWeighted.selected_branch_weighted_injection {p m s : ℕ} {l : CoconutDecember.PECleanup.Layout p}
+  (w : CoconutDecember.PETargetEOS.Wiring l m s) (tbl : CoconutDecember.PERunStep.TransitionTable w) (q : ↥l.controls)
+  (left right : CoconutDecember.PERunStack.Stack m) (x y x' y' defect : ℝ) (side : Bool)
+  (hwrite :
+    |(if side = true then y' else x') -
+          CoconutDecember.PETargetCommit.candidate (CoconutDecember.PETargetDetect.stackBase m) w.blank
+            (w.rules (tbl.branch q (CoconutDecember.PERunStack.top left) (CoconutDecember.PERunStack.top right))) 1 x y
+            side| ≤
+      defect) :
+  have next := tbl.step q left right;
+  have word := if side = true then next.2.2 else next.2.1;
+  CoconutDecember.PERunStack.weightedError word (if side = true then y' else x') ≤
+    (if side = true then CoconutDecember.PERunStack.weightedError right y
+      else CoconutDecember.PERunStack.weightedError left x) +
+      CoconutDecember.PETargetDetect.stackBase m ^ List.length word * defect
+'CoconutDecember.PERunWeighted.selected_branch_weighted_injection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CoconutDecember.PERunWeighted.step_lengths_le {p m s : ℕ} {l : CoconutDecember.PECleanup.Layout p}
+  {w : CoconutDecember.PETargetEOS.Wiring l m s} (tbl : CoconutDecember.PERunStep.TransitionTable w) (q : ↥l.controls)
+  (left right : CoconutDecember.PERunStack.Stack m) :
+  have next := tbl.step q left right;
+  List.length next.2.1 ≤ List.length left + 2 ∧ List.length next.2.2 ≤ List.length right + 2
+'CoconutDecember.PERunWeighted.step_lengths_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PERunWeighted.selected_branch_max_injection {p m s : ℕ} {l : CoconutDecember.PECleanup.Layout p}
+  (w : CoconutDecember.PETargetEOS.Wiring l m s) (tbl : CoconutDecember.PERunStep.TransitionTable w) (q : ↥l.controls)
+  (left right : CoconutDecember.PERunStack.Stack m) (x y x' y' defect : ℝ) (bound : ℕ)
+  (hLeft : List.length left ≤ bound) (hRight : List.length right ≤ bound)
+  (hwriteL :
+    |x' -
+          CoconutDecember.PETargetCommit.candidate (CoconutDecember.PETargetDetect.stackBase m) w.blank
+            (w.rules (tbl.branch q (CoconutDecember.PERunStack.top left) (CoconutDecember.PERunStack.top right))) 1 x y
+            false| ≤
+      defect)
+  (hwriteR :
+    |y' -
+          CoconutDecember.PETargetCommit.candidate (CoconutDecember.PETargetDetect.stackBase m) w.blank
+            (w.rules (tbl.branch q (CoconutDecember.PERunStack.top left) (CoconutDecember.PERunStack.top right))) 1 x y
+            true| ≤
+      defect) :
+  have next := tbl.step q left right;
+  CoconutDecember.PERunWeighted.maxError next.2.1 next.2.2 x' y' ≤
+    CoconutDecember.PERunWeighted.maxError left right x y +
+      CoconutDecember.PETargetDetect.stackBase m ^ (bound + 2) * defect
+'CoconutDecember.PERunWeighted.selected_branch_max_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PERunWeighted.reference_lengths_le {p m s : ℕ} {l : CoconutDecember.PECleanup.Layout p}
+  {w : CoconutDecember.PETargetEOS.Wiring l m s} (tbl : CoconutDecember.PERunStep.TransitionTable w) (q : ↥l.controls)
+  (left right : CoconutDecember.PERunStack.Stack m) (n : ℕ) (hleft : List.length left ≤ n)
+  (hright : List.length right ≤ n) (t : ℕ) :
+  have config := CoconutDecember.PERunWeighted.referenceAt tbl q left right t;
+  List.length config.2.1 ≤ n + 2 * t ∧ List.length config.2.2 ≤ n + 2 * t
+'CoconutDecember.PERunWeighted.reference_lengths_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PERunWeighted.bounded_recurrence (U charge : ℕ → ℝ) (initial radius : ℝ) (hinitial : U 0 ≤ initial)
+  (hstep : ∀ (t : ℕ), U t ≤ radius → U (t + 1) ≤ U t + charge t)
+  (hbudget : ∀ (t : ℕ), initial + ∑ j ∈ Finset.range t, charge j ≤ radius) (t : ℕ) :
+  U t ≤ initial + ∑ j ∈ Finset.range t, charge j
+'CoconutDecember.PERunWeighted.bounded_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PERunWeighted.weighted_dyadic_sum_le (B : ℝ) (hB : 1 ≤ B) (a n I t : ℕ) (hI : n + 2 ≤ I)
+  (hdecay : B ^ 2 * (1 / 2 ^ a) ≤ 1 / 2) :
+  ∑ j ∈ Finset.range t,
+      B ^ (n + 2 * j + 4) *
+        (↑(CoconutDecember.J5.rowUnit (CoconutDecember.J5.rowPrecision a 2 n (I + j))) +
+          ↑(CoconutDecember.J5.rowUnit (CoconutDecember.J5.rowPrecision a 2 n (I + j + 1)))) ≤
+    4 * B ^ 4 * (1 / 2 ^ a) ^ 4
+'CoconutDecember.PERunWeighted.weighted_dyadic_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PERunFeedback.comparison_retains_ratios {p : ℕ} (l : CoconutDecember.PECleanup.Layout p)
+  (y : CoconutDecember.A7.V (p + p)) :
+  CoconutDecember.PEFirstFeedback.positive (CoconutDecember.PECleanup.comparison y) l.carrier =
+      CoconutDecember.PEFirstFeedback.positive y l.carrier ∧
+    CoconutDecember.PEFirstFeedback.positive (CoconutDecember.PECleanup.comparison y) l.leftStack /
+          CoconutDecember.PEFirstFeedback.positive (CoconutDecember.PECleanup.comparison y) l.carrier =
+        CoconutDecember.PEFirstFeedback.positive y l.leftStack / CoconutDecember.PEFirstFeedback.positive y l.carrier ∧
+      CoconutDecember.PEFirstFeedback.positive (CoconutDecember.PECleanup.comparison y) l.rightStack /
+          CoconutDecember.PEFirstFeedback.positive (CoconutDecember.PECleanup.comparison y) l.carrier =
+        CoconutDecember.PEFirstFeedback.positive y l.rightStack / CoconutDecember.PEFirstFeedback.positive y l.carrier
+'CoconutDecember.PERunFeedback.comparison_retains_ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PERunFeedback.runWrite_comparison_error {p L : ℕ} (l : CoconutDecember.PECleanup.Layout p) (K eps : ℚ)
+  (z : Fin (p + p) → ℚ) (a n i dmax : ℕ) (C : ℕ → ℚ) (M : ℕ → Fin L → ℚ) (last : Fin L) :
+  have y := CoconutDecember.PERunFeedback.runWrite l K eps z a n i dmax C M last;
+  dist (WithLp.toLp 2 (CoconutDecember.PECleanup.comparison fun k => ↑(y k))) (CoconutDecember.I10.realVector y) ≤
+    √↑(p + p) * ↑(CoconutDecember.J5.rowUnit (CoconutDecember.J5.rowPrecision a 2 n i))
+'CoconutDecember.PERunFeedback.runWrite_comparison_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PERunFeedback.runWrite_ratios {p L : ℕ} [NeZero p] (l : CoconutDecember.PECleanup.Layout p) (q : Fin p)
+  (K eps : ℚ) (z : Fin (p + p) → ℚ) (a n i dmax : ℕ) (C : ℕ → ℚ) (M : ℕ → Fin L → ℚ) (last : Fin L)
+  (ref : CoconutDecember.A7.V p) (δ left right : ℝ) (hmax : p + p ≤ dmax) (heps : 0 < eps) (hC : 0 < C i)
+  (hM : ∀ (k : Fin L), 0 < M i k) (href : CoconutDecember.PEEOSMargins.Reference l q ref)
+  (ha : ¬CoconutDecember.PECleanup.kept l l.accept)
+  (haRef : ref l.accept = if q ∈ l.accepting then ref l.carrier else 0) (hleft : ref l.leftStack = ref l.carrier * left)
+  (hright : ref l.rightStack = ref l.carrier * right) (hl : |left| ≤ 1) (hr : |right| ≤ 1)
+  (hδ : δ ≤ ref l.carrier / (32 * (↑l.controls.card + 1)))
+  (he : ∀ (k : Fin (p + p)), |↑(z k) - CoconutDecember.pair ref k| ≤ δ) :
+  have κ := CoconutDecember.scale (↑eps) 1 (↑K) (CoconutDecember.halfMoment ref) * ref l.carrier;
+  have η :=
+    ↑(CoconutDecember.J5.peBudget (CoconutDecember.J5.rowPrecision a 2 n i) (C i) (M i last)) +
+      √↑(p + p) * (|↑K| * δ) / √↑eps;
+  have y := fun k => ↑(CoconutDecember.PERunFeedback.runWrite l K eps z a n i dmax C M last k);
+  1 / 2 ≤ κ →
+    η ≤ 1 / 4 →
+      1 / 4 ≤ CoconutDecember.PEFirstFeedback.positive y l.carrier ∧
+        |CoconutDecember.PEFirstFeedback.positive y l.leftStack / CoconutDecember.PEFirstFeedback.positive y l.carrier -
+                left| ≤
+            8 * η ∧
+          |CoconutDecember.PEFirstFeedback.positive y l.rightStack /
+                  CoconutDecember.PEFirstFeedback.positive y l.carrier -
+                right| ≤
+            8 * η
+'CoconutDecember.PERunFeedback.runWrite_ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PET1T2PaperSimulation.theorem1_standard_simulation.{u_1, u_2} {Q : Type u_1} {Γ : Type u_2}
+  [DecidableEq Γ] {q k n : ℕ} (M : CoconutDecember.PEFixedMachine.Machine Q Γ) (eQ : Q ≃ Fin q) (eΓ : Γ ≃ Fin k)
+  (eps : ℚ) (he : 0 < eps) (word : Fin n → Bool) (t : ℕ) :
+  have P := M.compileWith eQ eΓ;
+  have a := CoconutDecember.PET1LinearRecognition.Forward.coefficient P eps;
+  have c₀ := P.start ⋯ word;
+  have D := CoconutDecember.PET1T2PaperSimulation.witness M eQ eΓ eps he;
+  ∃ s x,
+    CoconutDecember.PET1LinearRecognition.Forward.run P eps a word (n + 2 + t) = some s ∧
+      s.hidden = some x ∧
+        CoconutDecember.PET1LinearRecognition.LinearStep.RowStored P a ⋯ word t x ∧
+          CoconutDecember.PERunCachedWrite.Valid ⋯
+              (s.cache 0 (CoconutDecember.PET1StandardRun.RationalRun.epsActive P eps)) ∧
+            CoconutDecember.PEJ5KVOnline.OnBirthGrid s ∧
+              CoconutDecember.PET1StandardRun.runStackError P ⋯ word t x ≤
+                  CoconutDecember.PERunStep.stackRadius (k + 2) ∧
+                (∃! c, CoconutDecember.PET1T2PaperSimulation.Reads P x c) ∧
+                  (∀ (c : CoconutDecember.PEFixedMachine.Configuration q (k + 2)),
+                      CoconutDecember.PET1T2PaperSimulation.Reads P x c ↔ c = P.run c₀ t) ∧
+                    (∀ (c : CoconutDecember.PEFixedMachine.Configuration q (k + 2)),
+                        CoconutDecember.PET1T2PaperSimulation.Reads P x c →
+                          M.run (M.start word) t = M.decodeWith eQ eΓ (P.heads 0 c₀ t) c) ∧
+                      (D.high ≤ x D.accept ↔ (M.run (M.start word) t).state ∈ M.accepting) ∧
+                        ((M.run (M.start word) t).state ∉ M.accepting → x D.accept = D.low)
+'CoconutDecember.PET1T2PaperSimulation.theorem1_standard_simulation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CoconutDecember.PET7FirstEOS.local_update {d L vocab : ℕ} {W : Fin L → CoconutDecember.I4.LayerWeights d}
+  (M : CoconutDecember.PEJ6StandardOnlineTrajectory.StandardModel W vocab) (B : ℚ) (hB : 1 < B) [NeZero d]
+  (first : ∃ tok, M.rows 0 = some tok) (hL : 0 < L) (ha : 0 < M.a) (heps : 0 < M.eps) (hmax : d ≤ M.dmax)
+  (hw : ∀ (j : Fin L) (h : Fin (W j).headCount), 0 < ((W j).heads h).qkDim)
+  (hk : ∀ (j : Fin L) (h : Fin (W j).headCount), ((W j).heads h).qkDim ≤ M.dmax)
+  (hv : ∀ (j : Fin L) (h : Fin (W j).headCount), ((W j).heads h).valueDim ≤ M.dmax) {i : ℕ}
+  {next : CoconutDecember.PEJ5KVOnline.State W (i + 1)}
+  (hnext : CoconutDecember.PEJ6StandardOnlineTrajectory.runStandardOnline M B hB (i + 1) = some next) :
+  ∃ prev x z,
+    CoconutDecember.PEJ6StandardOnlineTrajectory.runStandardOnline M B hB i = some prev ∧
+      (CoconutDecember.PEJ6OnlineTrajectoryError.numericInput
+                (CoconutDecember.PEJ6StandardOnlineTrajectory.standardMode M i)
+                (CoconutDecember.PEJ6StandardOnlineTrajectory.standardOffset M B hB i)).prepare
+            prev.hidden =
+          some x ∧
+        next.hidden = some z ∧
+          dist (CoconutDecember.I10.realVector z)
+                (CoconutDecember.PEJ5KVRow.exactPrefix W M.bias (↑M.eps) prev.cache (CoconutDecember.I10.realVector x) L
+                  ⋯) ≤
+              ↑(CoconutDecember.J5.rowUnit (CoconutDecember.J5.rowPrecision M.a M.k0 M.len (i + 1))) / 2 ∧
+            ∀ (j : Fin L) (h : Fin (W j).headCount),
+              let head := (W j).heads h;
+              have y :=
+                (CoconutDecember.PEJ5KVRow.exactPrefix W M.bias (↑M.eps) prev.cache (CoconutDecember.I10.realVector x)
+                    ↑j ⋯).ofLp;
+              have entry := next.cache j h (Fin.last i);
+              next.birth j h (Fin.last i) =
+                  CoconutDecember.PEJ5KVOnline.currentBirth
+                    (CoconutDecember.PEJ6StandardOnlineTrajectory.standardRadius M B i) M.eps true M.a M.k0 M.len M.dmax
+                    i j ∧
+                dist (CoconutDecember.I10.realVector entry.key)
+                      (CoconutDecember.I4.affineProjection head.WK head.bK y) ≤
+                    ↑(CoconutDecember.J5.rowUnit (CoconutDecember.J5.rowPrecision M.a M.k0 M.len (i + 1))) / 2 ∧
+                  dist (CoconutDecember.I10.realVector entry.value)
+                      (CoconutDecember.I4.affineProjection head.WV head.bV y) ≤
+                    ↑(CoconutDecember.J5.rowUnit (CoconutDecember.J5.rowPrecision M.a M.k0 M.len (i + 1))) / 2
+'CoconutDecember.PET7FirstEOS.local_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PET7FirstEOS.offset_error {d L vocab : ℕ} {W : Fin L → CoconutDecember.I4.LayerWeights d}
+  (M : CoconutDecember.PEJ6StandardOnlineTrajectory.StandardModel W vocab) (B : ℚ) (hB : 1 < B) [NeZero d] (i : ℕ) :
+  |↑(CoconutDecember.PEJ6StandardOnlineTrajectory.standardOffset M B hB i) -
+        CoconutDecember.PEJ6CertifiedPositionWindow.exactWindow_offset B i| ≤
+    ↑(CoconutDecember.J5.rowUnit (CoconutDecember.J5.rowPrecision M.a M.k0 M.len (i + 1))) / 2
+'CoconutDecember.PET7FirstEOS.offset_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PET7FirstEOS.first_reference {w : List Bool} {i : ℕ} (hi : w.length + 2 ≤ i) :
+  have d :=
+    CoconutDecember.PEGeometricHeadError.laneSum (fun j => CoconutDecember.PET7FirstEOS.benchmarkScore ↑j) fun j =>
+      CoconutDecember.PET7FirstEOS.benchmark w ↑j;
+  (CoconutDecember.PET7FirstEOS.firstBit w = true → 1 / 16 ≤ d) ∧
+    (CoconutDecember.PET7FirstEOS.firstBit w = false → d ≤ -(1 / 16))
+'CoconutDecember.PET7FirstEOS.first_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PET7FirstEOS.first_read_error {w : List Bool} {i : ℕ} (hi : w.length + 2 ≤ i) (score value : Fin i → ℝ)
+  (hs : ∀ (j : Fin i), |score j - CoconutDecember.PET7FirstEOS.benchmarkScore ↑j| ≤ 2 * (1 / 4096))
+  (hv : ∀ (j : Fin i), |value j - CoconutDecember.PET7FirstEOS.benchmark w ↑j| ≤ 3 * (1 / 4096)) :
+  |CoconutDecember.PEGeometricHeadError.laneSum score value -
+        CoconutDecember.PEGeometricHeadError.laneSum (fun j => CoconutDecember.PET7FirstEOS.benchmarkScore ↑j) fun j =>
+          CoconutDecember.PET7FirstEOS.benchmark w ↑j| ≤
+    7 * (1 / 4096)
+'CoconutDecember.PET7FirstEOS.first_read_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PET7FirstEOS.first_signal {w : List Bool} {i : ℕ} (hi : w.length + 2 ≤ i) (score value : Fin i → ℝ)
+  (hs : ∀ (j : Fin i), |score j - CoconutDecember.PET7FirstEOS.benchmarkScore ↑j| ≤ 2 * (1 / 4096))
+  (hv : ∀ (j : Fin i), |value j - CoconutDecember.PET7FirstEOS.benchmark w ↑j| ≤ 3 * (1 / 4096)) (r : ℝ)
+  (hr : |r| ≤ 1 / 4096) :
+  (CoconutDecember.PET7FirstEOS.firstBit w = true →
+      1 / 32 < r + CoconutDecember.PEGeometricHeadError.laneSum score value) ∧
+    (CoconutDecember.PET7FirstEOS.firstBit w = false →
+      r + CoconutDecember.PEGeometricHeadError.laneSum score value < -(1 / 32))
+'CoconutDecember.PET7FirstEOS.first_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PET7FirstEOS.linear_precision (n i : ℕ) :
+  CoconutDecember.J5.rowPrecision CoconutDecember.PET7FirstEOS.multiplier 1 n i = 12 * (n + 2 + i)
+'CoconutDecember.PET7FirstEOS.linear_precision' depends on axioms: [propext]
+CoconutDecember.PET7FirstEOS.unit_bound (n i : ℕ) :
+  ↑(CoconutDecember.J5.rowUnit (CoconutDecember.J5.rowPrecision CoconutDecember.PET7FirstEOS.multiplier 1 n i)) ≤
+    1 / 4096
+'CoconutDecember.PET7FirstEOS.unit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PET7FirstEOS.saved_lanes {ε : ℚ} (he : 0 < ε) (w : List Bool) {i : ℕ}
+  {out : CoconutDecember.PEJ5KVOnline.State (CoconutDecember.PET7FirstEOS.net ε) i}
+  (hrun : CoconutDecember.PET7FirstEOS.run ε w i = some out) (j : Fin i) :
+  out.birth 0 0 j =
+      CoconutDecember.PEJ5KVOnline.currentBirth
+        (CoconutDecember.PEJ6StandardOnlineTrajectory.standardRadius (CoconutDecember.PET7FirstEOS.model ε w) 4 ↑j) ε
+        true CoconutDecember.PET7FirstEOS.multiplier 1 w.length 18 (↑j) 0 ∧
+    |↑((out.cache 0 0 j).key 0) - CoconutDecember.PET7FirstEOS.benchmarkScore ↑j| ≤ 2 * (1 / 4096) ∧
+      |↑((out.cache 0 0 j).value 0) - CoconutDecember.PET7FirstEOS.benchmark w ↑j| ≤ 3 * (1 / 4096)
+'CoconutDecember.PET7FirstEOS.saved_lanes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PET7FirstEOS.cache_invariant (ε : ℚ) (w : List Bool) {s t : ℕ} (hst : s ≤ t)
+  {before : CoconutDecember.PEJ5KVOnline.State (CoconutDecember.PET7FirstEOS.net ε) s}
+  {after : CoconutDecember.PEJ5KVOnline.State (CoconutDecember.PET7FirstEOS.net ε) t}
+  (hb : CoconutDecember.PET7FirstEOS.run ε w s = some before)
+  (ha : CoconutDecember.PET7FirstEOS.run ε w t = some after) :
+  CoconutDecember.PEJ5KVOnline.OnBirthGrid after ∧
+    ∀ (j : Fin 1) (h : Fin (CoconutDecember.PET7FirstEOS.net ε j).headCount) (i : Fin s),
+      after.cache j h (Fin.castLE hst i) = before.cache j h i ∧ after.birth j h (Fin.castLE hst i) = before.birth j h i
+'CoconutDecember.PET7FirstEOS.cache_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PET7FirstEOS.stored_gap {ε : ℚ} (he : 0 < ε) (w : List Bool) {i : ℕ} (hi : w.length + 2 ≤ i + 1)
+  {out : CoconutDecember.PEJ5KVOnline.State (CoconutDecember.PET7FirstEOS.net ε) (i + 1)} {z : Fin 18 → ℚ}
+  (hr : CoconutDecember.PET7FirstEOS.run ε w (i + 1) = some out) (hz : out.hidden = some z) :
+  (CoconutDecember.PET7FirstEOS.firstBit w = true → 1 / 2 < z 3) ∧
+    (CoconutDecember.PET7FirstEOS.firstBit w = false → z 3 < 1 / 4)
+'CoconutDecember.PET7FirstEOS.stored_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PET7FirstEOS.recognizes_FIRST {ε : ℚ} (he : 0 < ε) (w : List Bool) (s : ℕ) :
+  ∃ z,
+    CoconutDecember.PET7FirstEOS.observation ε w s = some z ∧
+      (CoconutDecember.PET7FirstEOS.FIRST w → 1 / 2 < z 3) ∧ (¬CoconutDecember.PET7FirstEOS.FIRST w → z 3 < 1 / 4)
+'CoconutDecember.PET7FirstEOS.recognizes_FIRST' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PET7FirstEOS.first_positive_eos {ε : ℚ} (he : 0 < ε) (u : List Bool) :
+  ∃ z, CoconutDecember.PET7FirstEOS.observation ε (true :: u) 0 = some z ∧ 1 / 2 ≤ z 3
+'CoconutDecember.PET7FirstEOS.first_positive_eos' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PET7FirstEOS.first_negative_all {ε : ℚ} (he : 0 < ε) (w : List Bool)
+  (h : ¬CoconutDecember.PET7FirstEOS.FIRST w) (s : ℕ) :
+  ∃ z, CoconutDecember.PET7FirstEOS.observation ε w s = some z ∧ z 3 < 1 / 4
+'CoconutDecember.PET7FirstEOS.first_negative_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PET7FirstEOS.empty_negative_all {ε : ℚ} (he : 0 < ε) (s : ℕ) :
+  ∃ z, CoconutDecember.PET7FirstEOS.observation ε [] s = some z ∧ z 3 < 1 / 4
+'CoconutDecember.PET7FirstEOS.empty_negative_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PET7FirstEOS.acceptsAt_iff_FIRST {ε : ℚ} (he : 0 < ε) (w : List Bool) (s : ℕ) :
+  CoconutDecember.PET7FirstEOS.acceptsAt ε w s = true ↔ CoconutDecember.PET7FirstEOS.FIRST w
+'CoconutDecember.PET7FirstEOS.acceptsAt_iff_FIRST' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PEB4LinearPrecision.linear_schedule (a n i : ℕ) :
+  CoconutDecember.J5.rowPrecision a 1 n i = a * (n + 2 + i)
+'CoconutDecember.PEB4LinearPrecision.linear_schedule' depends on axioms: [propext]
+CoconutDecember.PEB4LinearPrecision.linear_eos_stored {q m n : ℕ} (P : CoconutDecember.PEFixedMachine.Program q m)
+  (eps : ℚ) (heps : 0 < eps) (a : ℕ) (w : Fin n → Bool) (hm : 2 ≤ m)
+  (ha : CoconutDecember.PEB4LinearPrecision.linearCoefficient P eps ≤ a) :
+  ∃ eos x,
+    CoconutDecember.PEB4LinearPrecision.linearRun P eps a w (n + 2) = some eos ∧
+      eos.hidden = some x ∧
+        CoconutDecember.PET1StandardRun.CleanupOutput (CoconutDecember.PEB4CompactRuleWiring.layout P)
+            (↑(CoconutDecember.PEB4CompactEOSDriver.initialControl P)) x
+            (CoconutDecember.J5.rowPrecision a 1 n (n + 2)) ∧
+          1 / 4 ≤
+              CoconutDecember.PEFirstFeedback.positive (CoconutDecember.PERunInductionStep.asReal x)
+                (CoconutDecember.PEB4CompactRuleWiring.layout P).carrier ∧
+            CoconutDecember.PERunCachedWrite.Valid ⋯
+                (eos.cache 0 (CoconutDecember.PET1StandardRun.RationalRun.epsActive P eps)) ∧
+              CoconutDecember.PET1StandardRun.runStackError P hm w 0 x ≤ CoconutDecember.PERunStep.stackRadius m / 2
+'CoconutDecember.PEB4LinearPrecision.linear_eos_stored' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PEB4LinearPrecision.linear_eos_gap {q m n : ℕ} (P : CoconutDecember.PEFixedMachine.Program q m)
+  (eps : ℚ) (heps : 0 < eps) (a : ℕ) (w : Fin n → Bool) (hm : 2 ≤ m)
+  (ha : CoconutDecember.PEB4LinearPrecision.linearCoefficient P eps ≤ a)
+  {eos : CoconutDecember.PEJ5KVOnline.State (CoconutDecember.PET1RationalEps.weights P eps) (n + 2)}
+  {x : CoconutDecember.PET1StandardRun.RunVec q m}
+  (heos : CoconutDecember.PEB4LinearPrecision.linearRun P eps a w (n + 2) = some eos) (hx : eos.hidden = some x) :
+  have l := CoconutDecember.PEB4CompactRuleWiring.layout P;
+  have q₀ := ↑(CoconutDecember.PEB4CompactEOSDriver.initialControl P);
+  (q₀ ∈ l.accepting → 1 / 4 ≤ CoconutDecember.PEObservation.readout l x) ∧
+    (q₀ ∉ l.accepting → CoconutDecember.PEObservation.readout l x = 0)
+'CoconutDecember.PEB4LinearPrecision.linear_eos_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PEB4LinearPrecision.weighted_dyadic_sum_le (B : ℝ) (hB : 1 ≤ B) (a n I t : ℕ) (hI : n + 2 ≤ I)
+  (hdecay : B ^ 2 * (1 / 2 ^ a) ≤ 1 / 2) :
+  ∑ j ∈ Finset.range t,
+      B ^ (n + 2 * j + 4) *
+        (↑(CoconutDecember.J5.rowUnit (CoconutDecember.J5.rowPrecision a 1 n (I + j))) +
+          ↑(CoconutDecember.J5.rowUnit (CoconutDecember.J5.rowPrecision a 1 n (I + j + 1)))) ≤
+    4 * B ^ 4 * (1 / 2 ^ a) ^ 4
+'CoconutDecember.PEB4LinearPrecision.weighted_dyadic_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PEB4LinearPrecision.weightedRowUnits_sum_le (B C tol : ℚ) (hB : 1 ≤ B) (hC : 0 ≤ C) (htol : 0 < tol)
+  (a n I t : ℕ) (ha : CoconutDecember.PET1RationalEps.weightedPrecisionFloor B C tol ≤ a) (hI : n + 2 ≤ I) :
+  ↑C *
+      ∑ j ∈ Finset.range t,
+        ↑B ^ (n + 2 * j + 4) *
+          (↑(CoconutDecember.J5.rowUnit (CoconutDecember.J5.rowPrecision a 1 n (I + j))) +
+            ↑(CoconutDecember.J5.rowUnit (CoconutDecember.J5.rowPrecision a 1 n (I + j + 1)))) ≤
+    ↑tol
+'CoconutDecember.PEB4LinearPrecision.weightedRowUnits_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PET1LinearRecognition.LinearStep.eps_step_write {q m N : ℕ}
+  (program : CoconutDecember.PEFixedMachine.Program q m) (R : Fin 5 → ℚ) (eps : ℚ) (a n dmax : ℕ)
+  {prev : CoconutDecember.PEJ5KVOnline.State (CoconutDecember.PET1RationalEps.weights program eps) N}
+  {next : CoconutDecember.PEJ5KVOnline.State (CoconutDecember.PET1RationalEps.weights program eps) (N + 1)}
+  {input :
+    CoconutDecember.PEJ5KVOnline.Input
+      (CoconutDecember.PEB4CompactRuleWiring.width q m + CoconutDecember.PEB4CompactRuleWiring.width q m)}
+  {x : Fin (CoconutDecember.PEB4CompactRuleWiring.width q m + CoconutDecember.PEB4CompactRuleWiring.width q m) → ℚ}
+  (hg : CoconutDecember.PEJ5KVOnline.OnBirthGrid prev) (hx : input.prepare prev.hidden = some x)
+  (hs :
+    CoconutDecember.PEJ5KVOnline.step R
+        (fun j => CoconutDecember.I4.LayerBiases.zero (CoconutDecember.PET1RationalEps.weights program eps j)) eps true
+        a 1 n dmax prev input =
+      some next) :
+  have C := CoconutDecember.I4.modelEvalConstant (CoconutDecember.PET1RationalEps.weights program eps) eps R;
+  have M := CoconutDecember.I4.modelFactors (CoconutDecember.PET1RationalEps.weights program eps) eps R;
+  have z :=
+    CoconutDecember.PET1StandardRun.terminalInput (CoconutDecember.PET1RationalEps.weights program eps) R
+      (fun j => CoconutDecember.I4.LayerBiases.zero (CoconutDecember.PET1RationalEps.weights program eps j)) eps true a
+      1 n dmax prev.cache x;
+  next.hidden =
+    some
+      (CoconutDecember.PET1LinearRecognition.LinearStep.runWrite (CoconutDecember.PEB4CompactRuleWiring.layout program)
+        (CoconutDecember.PET1RationalEps.gain q m eps) eps z a n (N + 1) dmax (fun x => C) (fun x => M) 4)
+'CoconutDecember.PET1LinearRecognition.LinearStep.eps_step_write' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CoconutDecember.PET1LinearRecognition.LinearStep.eps_step_activeCache {q m N : ℕ}
+  (program : CoconutDecember.PEFixedMachine.Program q m) (R : Fin 5 → ℚ) (eps : ℚ) (a n dmax : ℕ)
+  {prev : CoconutDecember.PEJ5KVOnline.State (CoconutDecember.PET1RationalEps.weights program eps) N}
+  {next : CoconutDecember.PEJ5KVOnline.State (CoconutDecember.PET1RationalEps.weights program eps) (N + 1)}
+  {input :
+    CoconutDecember.PEJ5KVOnline.Input
+      (CoconutDecember.PEB4CompactRuleWiring.width q m + CoconutDecember.PEB4CompactRuleWiring.width q m)}
+  (x : Fin (CoconutDecember.PEB4CompactRuleWiring.width q m + CoconutDecember.PEB4CompactRuleWiring.width q m) → ℚ)
+  (c : ℚ) (hg : CoconutDecember.PEJ5KVOnline.OnBirthGrid prev)
+  (hx : input.prepare prev.hidden = some (CoconutDecember.PEGeometricNumeric.shifted x c))
+  (hs :
+    CoconutDecember.PEJ5KVOnline.step R
+        (fun j => CoconutDecember.I4.LayerBiases.zero (CoconutDecember.PET1RationalEps.weights program eps j)) eps true
+        a 1 n dmax prev input =
+      some next) :
+  next.cache 0 (CoconutDecember.PET1StandardRun.RationalRun.epsActive program eps) =
+    (CoconutDecember.PET1LinearRecognition.LinearStep.firstHead ⋯
+        (CoconutDecember.PET1LinearRecognition.LinearStep.radical✝ q m) (R 0) x c a n dmax
+        (fun x => CoconutDecember.I4.modelEvalConstant (CoconutDecember.PET1RationalEps.weights program eps) eps R)
+        (fun x => CoconutDecember.I4.modelFactors (CoconutDecember.PET1RationalEps.weights program eps) eps R) 0
+        (prev.cache 0 (CoconutDecember.PET1StandardRun.RationalRun.epsActive program eps))).1
+'CoconutDecember.PET1LinearRecognition.LinearStep.eps_step_activeCache' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CoconutDecember.PET1LinearRecognition.LinearStep.eps_run_step {q m N : ℕ}
+  (program : CoconutDecember.PEFixedMachine.Program q m) (eps : ℚ) (he : 0 < eps) (R : Fin 5 → ℚ) (a n : ℕ)
+  (q₀ : ↥(CoconutDecember.PEB4CompactRuleWiring.layout program).controls)
+  (left right : CoconutDecember.PERunStack.Stack m)
+  (x : Fin (CoconutDecember.PEB4CompactRuleWiring.width q m + CoconutDecember.PEB4CompactRuleWiring.width q m) → ℚ)
+  (c : ℚ) {prev : CoconutDecember.PEJ5KVOnline.State (CoconutDecember.PET1RationalEps.weights program eps) N}
+  {next : CoconutDecember.PEJ5KVOnline.State (CoconutDecember.PET1RationalEps.weights program eps) (N + 1)}
+  (hg : CoconutDecember.PEJ5KVOnline.OnBirthGrid prev) (hx : prev.hidden = some x) (hR : ∀ (j : Fin 5), 0 ≤ R j)
+  (hprecision : CoconutDecember.PET1LinearRecognition.LinearStep.GeneralPrecise program eps a)
+  (hs :
+    CoconutDecember.PET1LinearRecognition.LinearStep.StoredRow (CoconutDecember.PEB4CompactRuleWiring.layout program) a
+      n N (↑q₀) x)
+  (hcache :
+    CoconutDecember.PERunCachedWrite.Valid ⋯
+      (prev.cache 0 (CoconutDecember.PET1StandardRun.RationalRun.epsActive program eps)))
+  (hnearL :
+    |CoconutDecember.PERunInductionStep.ratio (CoconutDecember.PEB4CompactRuleWiring.layout program) x
+            (CoconutDecember.PEB4CompactRuleWiring.layout program).leftStack -
+          CoconutDecember.PERunStack.encode left| ≤
+      CoconutDecember.PERunStep.stackRadius m)
+  (hnearR :
+    |CoconutDecember.PERunInductionStep.ratio (CoconutDecember.PEB4CompactRuleWiring.layout program) x
+            (CoconutDecember.PEB4CompactRuleWiring.layout program).rightStack -
+          CoconutDecember.PERunStack.encode right| ≤
+      CoconutDecember.PERunStep.stackRadius m)
+  (hstep :
+    CoconutDecember.PEJ5KVOnline.step R
+        (fun j => CoconutDecember.I4.LayerBiases.zero (CoconutDecember.PET1RationalEps.weights program eps j)) eps true
+        a 1 n (CoconutDecember.PEB4CompactRuleWiring.width q m + CoconutDecember.PEB4CompactRuleWiring.width q m) prev
+        (CoconutDecember.PEJ5KVOnline.Input.feedback c) =
+      some next) :
+  have l := CoconutDecember.PEB4CompactRuleWiring.layout program;
+  have r := (CoconutDecember.PEB4CompactRuleWiring.table program).step q₀ left right;
+  have η :=
+    CoconutDecember.PET1LinearRecognition.LinearStep.generalEta program eps a n (N + 1)
+      (CoconutDecember.I4.modelEvalConstant (CoconutDecember.PET1RationalEps.weights program eps) eps R)
+      (CoconutDecember.I4.modelFactors (CoconutDecember.PET1RationalEps.weights program eps) eps R 4);
+  ∃ y,
+    next.hidden = some y ∧
+      CoconutDecember.PET1LinearRecognition.LinearStep.StoredRow (CoconutDecember.PEB4CompactRuleWiring.layout program)
+          a n (N + 1) (↑r.1) y ∧
+        CoconutDecember.PERunCachedWrite.Valid ⋯
+            (next.cache 0 (CoconutDecember.PET1StandardRun.RationalRun.epsActive program eps)) ∧
+          CoconutDecember.PERunWeighted.maxError r.2.1 r.2.2 (CoconutDecember.PERunInductionStep.ratio l y l.leftStack)
+              (CoconutDecember.PERunInductionStep.ratio l y l.rightStack) ≤
+            CoconutDecember.PERunWeighted.maxError left right (CoconutDecember.PERunInductionStep.ratio l x l.leftStack)
+                (CoconutDecember.PERunInductionStep.ratio l x l.rightStack) +
+              CoconutDecember.PETargetDetect.stackBase m ^ (max (List.length left) (List.length right) + 2) * (8 * η)
+'CoconutDecember.PET1LinearRecognition.LinearStep.eps_run_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CoconutDecember.PET1LinearRecognition.Forward.run_linear {q m n : ℕ} (P : CoconutDecember.PEFixedMachine.Program q m)
+  (eps : ℚ) (a : ℕ) (word : Fin n → Bool) (k : ℕ) :
+  CoconutDecember.PET1LinearRecognition.Forward.run P eps a word k =
+    CoconutDecember.PEB4LinearPrecision.linearRun P eps a word k
+'CoconutDecember.PET1LinearRecognition.Forward.run_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.PET1LinearRecognition.Forward.rationalRun_all {q m n : ℕ}
+  (program : CoconutDecember.PEFixedMachine.Program q m) (eps : ℚ) (heps : 0 < eps) (a : ℕ)
+  (ha : CoconutDecember.PET1LinearRecognition.Forward.coefficient program eps ≤ a) (hm : 2 ≤ m) (word : Fin n → Bool)
+  (t : ℕ) :
+  ∃ s x,
+    CoconutDecember.PET1LinearRecognition.Forward.run program eps a word (n + 2 + t) = some s ∧
+      s.hidden = some x ∧
+        CoconutDecember.PET1LinearRecognition.LinearStep.RowStored program a hm word t x ∧
+          CoconutDecember.PERunCachedWrite.Valid ⋯
+              (s.cache 0 (CoconutDecember.PET1StandardRun.RationalRun.epsActive program eps)) ∧
+            CoconutDecember.PEJ5KVOnline.OnBirthGrid s ∧
+              CoconutDecember.PET1StandardRun.runStackError program hm word t x ≤
+                CoconutDecember.PERunStep.stackRadius m
+'CoconutDecember.PET1LinearRecognition.Forward.rationalRun_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CoconutDecember.December15Audit.theorem3_corollary6 (eps : ℚ) (he : 0 < eps) (L : Language) : Unbounded eps L ↔ REPred L
+CoconutDecember.December15Audit.theorem4 (eps : ℚ) (he : 0 < eps) (t : ℝ[X]) (ht : PositiveTail (realTime t))
+  (L : Language) :
+  (Time1 (realTime t) L → Timed eps (augmented (realTime t)) L) ∧
+    (Timed eps (augmented (realTime t)) L → Time1 (fun n => augmented (realTime t) n ^ 16) L)
+CoconutDecember.December15Audit.theorem4_poly (eps : ℚ) (he : 0 < eps) (L : Language) : (∃ H, By eps L H) ↔ P L
+'CoconutDecember.December15Audit.theorem3_corollary6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.December15Audit.theorem4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.December15Audit.theorem4_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coconut.December15Gap.strict_standard (eps : ℚ) (he : 0 < eps) :
+  ∃ a,
+    ∃ (ha : 0 < a),
+      have M := T7StandardFirst.witness { eps := eps, pos := he } a ha;
+      T7StandardFirst.Upper M ∧
+        ∀ (w : List Bool) (s : ℕ),
+          (¬T7FirstLower.FIRST w → M.stored w s < 1 / 4) ∧
+            (T7FirstLower.FIRST w → Nat.clog 2 (8 * (w.length + 2)) ≤ s → 1 / 2 < M.stored w s)
+Coconut.December15Gap.strict_log (c : FirstLogNoPE.Config) (w : List Bool) (hw : ¬CoconutDecember.PET7FirstEOS.FIRST w)
+  (s : ℕ) : (FirstLogNoPE.decoder c).read w s < 1 / 4
+'Coconut.December15Gap.strict_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coconut.December15Gap.strict_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+def CoconutDecember.FirstLog.bits : ℕ → ℕ → ℕ :=
+fun n i => 12 + 2 * Nat.clog 2 (n + 2 + i)
+CoconutDecember.FirstLog.Geometric.first_geometric {ε : ℚ} (he : 0 < ε) :
+  have D := FirstLog.Geometric.decoder ε;
+  D.Valid ∧
+    D.Recognizes none ∧
+      D.Recognizes (some fun x => 0) ∧
+        (∀ (w : List Bool), PET7FirstEOS.FIRST w → D.First w 0) ∧
+          (∀ (w : List Bool), ¬PET7FirstEOS.FIRST w → ∀ (s : ℕ), D.read w s < D.low) ∧
+            (∀ (s : ℕ), D.read [] s < D.low) ∧ ∀ (w : List Bool) (H : ℕ), D.window w H = true ↔ PET7FirstEOS.FIRST w
+Coconut.FirstLogNoPE.first_nope (ε : ℚ) (hε : 0 < ε) :
+  have D := Coconut.FirstLogNoPE.decoder { eps := ε, pos := hε };
+  D.Valid ∧
+    D.Recognizes none ∧
+      D.Recognizes (some fun n => n + 4) ∧
+        (∀ (w : List Bool), ¬PET7FirstEOS.FIRST w → ∀ (s : ℕ), D.read w s ≤ D.low) ∧
+          (∀ (s : ℕ), D.read [] s ≤ D.low) ∧
+            (∀ (w : List Bool), D.window w (w.length + 4) = true ↔ PET7FirstEOS.FIRST w) ∧
+              ∀ (u : List Bool),
+                ∃ s ≤ Nat.clog 2 (8 * ((true :: u).length + 2)),
+                  D.First (true :: u) s ∧ s ≤ (true :: u).length + 4 ∧ ∀ (H : ℕ), D.window (true :: u) H = true ↔ s ≤ H
+CoconutDecember.FirstLog.Lower.first_lower {d L : ℕ} {net : Fin L → I4.LayerWeights d} (D : FirstLog.Decoder net)
+  [NeZero d] (v : D.Valid) (no : D.pe = false) {deadline : Option (ℕ → ℕ)} (recog : D.Recognizes deadline) :
+  ∃ c,
+    0 < c ∧
+      ∃ n₀,
+        ∀ (u : List Bool),
+          n₀ ≤ u.length + 1 →
+            ∃ s,
+              FirstLog.Decoder.Seen deadline (u.length + 1) s ∧
+                D.First (true :: u) s ∧
+                  (∀ (H : ℕ), D.window (true :: u) H = true ↔ s ≤ H) ∧ c * Real.log (↑(u.length + 1) + 2) ≤ ↑s
+CoconutDecember.FirstBeta.first_lower {d L : ℕ} {net : Fin L → I4.LayerWeights d} (D : FirstBeta.Machine net) [NeZero d]
+  (v : D.dec.Valid) {deadline : Option (ℕ → ℕ)} (recog : D.Recognizes deadline) :
+  ∃ c,
+    0 < c ∧
+      ∃ n₀,
+        ∀ (u : List Bool),
+          n₀ ≤ u.length + 1 →
+            ∃ s,
+              FirstLog.Decoder.Seen deadline (u.length + 1) s ∧
+                D.First (true :: u) s ∧
+                  (∀ (H : ℕ), D.window (true :: u) H = true ↔ s ≤ H) ∧ c * Real.log (↑(u.length + 1) + 2) ≤ ↑s
+CoconutDecember.FirstBeta.loading_lower {d L : ℕ} {net : Fin L → I4.LayerWeights d} (D : FirstBeta.Machine net)
+  [NeZero d] {deadline : Option (ℕ → ℕ)} {load : List Bool → ℕ} (v : D.dec.Valid)
+  (rep : FirstBeta.ReportsByOne D deadline load) :
+  ∃ c,
+    0 < c ∧
+      ∃ n₀,
+        ∀ (u : List Bool),
+          n₀ ≤ u.length + 1 →
+            ∃ s,
+              FirstLog.Decoder.Seen deadline (u.length + 1) s ∧
+                D.First (true :: u) s ∧
+                  s ≤ load (true :: u) + 1 ∧ c * Real.log (↑(u.length + 1) + 2) ≤ ↑(load (true :: u))
+CoconutDecember.FirstBeta.worst_case_loading {d L : ℕ} {net : Fin L → I4.LayerWeights d} (D : FirstBeta.Machine net)
+  [NeZero d] {deadline : Option (ℕ → ℕ)} {load : List Bool → ℕ} (v : D.dec.Valid)
+  (rep : FirstBeta.ReportsByOne D deadline load) :
+  ∃ c, 0 < c ∧ ∃ n₀, ∀ n ≥ n₀, ∃ w, w.length = n ∧ PET7FirstEOS.FIRST w ∧ c * Real.log (↑n + 2) ≤ ↑(load w)
+CoconutDecember.FirstBeta.handoff_loading {d L : ℕ} {net : Fin L → I4.LayerWeights d} (D : FirstBeta.Machine net)
+  [NeZero d] {deadline : Option (ℕ → ℕ)} (v : D.dec.Valid) (flag : FirstBeta.Signal net) (gap : D.dec.low < D.dec.high)
+  (delivers : ∀ (w : List Bool), PET7FirstEOS.FIRST w → ∃ k, FirstBeta.ready D flag w k)
+  (report :
+    ∀ (w : List Bool),
+      PET7FirstEOS.FIRST w →
+        ∀ (k : ℕ),
+          FirstBeta.handoff D flag w k →
+            ∃ r ≤ k + 1,
+              FirstLog.Decoder.Seen deadline w.length r ∧ ∃ y, D.obs w r = some y ∧ D.dec.high ≤ y D.dec.port)
+  (negative :
+    ∀ (w : List Bool),
+      ¬PET7FirstEOS.FIRST w → ∀ (r : ℕ), FirstLog.Decoder.Seen deadline w.length r → D.read w r ≤ D.dec.low) :
+  ∃ c,
+    0 < c ∧
+      ∃ n₀,
+        ∀ (u : List Bool),
+          n₀ ≤ u.length + 1 →
+            ∃ k s,
+              FirstBeta.handoff D flag (true :: u) k ∧
+                FirstLog.Decoder.Seen deadline (u.length + 1) s ∧
+                  D.First (true :: u) s ∧ s ≤ k + 1 ∧ c * Real.log (↑(u.length + 1) + 2) ≤ ↑k
+'CoconutDecember.FirstLog.Geometric.first_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coconut.FirstLogNoPE.first_nope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.FirstLog.Lower.first_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.FirstBeta.first_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.FirstBeta.loading_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.FirstBeta.worst_case_loading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.FirstBeta.handoff_loading' depends on axioms: [propext, Classical.choice, Quot.sound]

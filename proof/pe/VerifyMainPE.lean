@@ -1,0 +1,11 @@
+import PaperWindowClosure
+import PET7FirstEOS
+#print axioms CoconutDecember.PET1T2PaperSimulation.theorem1_standard_simulation
+#print axioms CoconutDecember.PET1T2PaperSimulation.language_iff
+#print axioms CoconutDecember.PaperWindowClosure.theorem2_inclusions
+#print axioms CoconutDecember.PaperWindowClosure.paperGeomPoly_eq_P
+#print axioms CoconutDecember.PaperWindowClosure.theorem5_timed
+#print axioms CoconutDecember.PaperWindowClosure.theorem4_reverse
+#print axioms CoconutDecember.PaperWindowClosure.nopePoly_subset_P
+#print axioms CoconutDecember.PET7FirstEOS.first_positive_eos
+#print axioms CoconutDecember.PET7FirstEOS.acceptsAt_iff_FIRST

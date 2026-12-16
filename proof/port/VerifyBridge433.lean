@@ -1,0 +1,6 @@
+import PaperWindowClosure
+import T3T5NoPEStandardBridge
+#print axioms CoconutDecember.T3T5NoPEStandardBridge.same_run
+#print axioms CoconutDecember.T3T5NoPEStandardBridge.windowBit_eq
+#print axioms CoconutDecember.T3T5NoPEStandardBridge.dual_decoder
+#print axioms CoconutDecember.PaperWindowClosure.theorem4_reverse
