@@ -1,9 +1,9 @@
 import RecheckJKL
 
-/- Statement audit for the 142-page manuscript, PDF SHA-256
-   503aba59acaa28737e9382b2c70c90fd8ae0447de4bf005167425e10c607c372.
-   This file imports the 145-R9 project via the supplementary RecheckJKL.
-   Section and theorem numbers below refer to the 142-page manuscript. -/
+/- Main results of the 143-page manuscript (PDF SHA-256
+   5197f740fb597dbe7348d8ac2903cc5f838d9e6805f8bbf999af611c0fa4c8c6).
+   The module and namespace retain their original names for compatibility.
+   See RecheckJKL for the numerical choices in Appendices I and J. -/
 namespace CoconutDecember.StatementAudit142
 
 open Coconut Polynomial PET2Polytime

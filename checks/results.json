@@ -78,10 +78,10 @@
       "axioms": []
     },
     "RecheckJKL": {
-      "source_sha256": "f9511d5581fd8d97d102f4ea7d54be8ba7bfcceb417c8a2f46c0610ca707afbc",
-      "log_sha256": "67def363e3050546f684113f10503260f11b3edec7ebfff60e6f2886867bd233",
+      "source_sha256": "7d7e6d1a2fa61ab4b7c09ea00300228507df2c33897229c48366fb8fb1706326",
+      "log_sha256": "72f992a97dba757887e9fa2496eb6a6dfea5ad2e7b19283efd08f715628fa48e",
       "exit": 0,
-      "reports": 130,
+      "reports": 137,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -89,7 +89,7 @@
       ]
     },
     "StatementAudit142": {
-      "source_sha256": "7af486b771dd2c670deb0a946e5cf4bf2c21f035c8d7d73d3ce22f2294abc297",
+      "source_sha256": "542ee05d0bb2c54d05d2d7caae4c71103d0b836f50d1db14dd0d5a2162e234b0",
       "log_sha256": "05ce77c00d8b7cb11905afacc3d5688f1a72a1fa590955511f550d6d9303797a",
       "exit": 0,
       "reports": 7,
@@ -100,8 +100,23 @@
       ]
     }
   },
-  "modules_index_sha256": "f03ed1c8c177520ccd27bd91a64b04785addb4100ac6ca48dfa3bba19c938b19",
-  "manuscript_sha256": "503aba59acaa28737e9382b2c70c90fd8ae0447de4bf005167425e10c607c372",
-  "mode": "Entry-point recheck with previously compiled dependencies",
-  "mathlib": "9c0c555bde5a8277cd36dc4dc6dfe2a5a77a2b11"
+  "modules_index_sha256": "427970277fed5c3011ac7c03d688ac050b174f7112f9a39873843faafd181b5d",
+  "manuscript_sha256": "5197f740fb597dbe7348d8ac2903cc5f838d9e6805f8bbf999af611c0fa4c8c6",
+  "mode": "Rechecked both paper entries with compiled dependencies. Retained the eight unchanged prerequisite reports.",
+  "mathlib": "9c0c555bde5a8277cd36dc4dc6dfe2a5a77a2b11",
+  "manuscript_pages": 143,
+  "manuscript_title": "Turing Completeness and Characterizing P with Chain of Continuous Thought Softmax Transformers",
+  "main_result_pages": {
+    "T1": 14,
+    "T2": 14,
+    "T3": 16,
+    "T4": 16,
+    "T5": 26,
+    "C6": 27,
+    "T7": 27
+  },
+  "rechecked_modules": [
+    "RecheckJKL",
+    "StatementAudit142"
+  ]
 }

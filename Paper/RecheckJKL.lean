@@ -504,3 +504,89 @@ open CoconutDecember
 #print axioms FirstBeta.loading_lower
 #print axioms FirstBeta.worst_case_loading
 #print axioms FirstBeta.handoff_loading
+
+/- Numerical choices in the 143-page manuscript, Appendix J (pp. 130–136).
+   These statements refer to the evaluator used by the main results. -/
+namespace CoconutDecember.Evaluator
+
+open J3 J4 J5 PELogSeries PEJ11RowOffset PEJ11CertifiedReturn
+
+/-- J.3. The first admissible bit count in (J.6) is already positive. -/
+theorem exponential_precision (m : ℕ) (τ V : ℚ) (hm : 0 < m)
+    (hτ : 0 < τ) (hmax : τ ≤ 1) :
+    let b := exponentialBits m τ V
+    1 ≤ b ∧ rowUnit b ≤ τ / (8 * (m : ℚ) * max 1 V) ∧
+      ∀ k < b, τ / (8 * (m : ℚ) * max 1 V) < rowUnit k := by
+  intro b
+  have ok := (exponentialBits_le_iff m τ V b hm hτ).mp le_rfl
+  refine ⟨?_, ok, fun k hk => lt_of_not_ge fun good =>
+    (not_le_of_gt hk) ((exponentialBits_le_iff m τ V k hm hτ).mpr good)⟩
+  have hm' : (1 : ℚ) ≤ m := by exact_mod_cast hm
+  have hprod : (8 : ℚ) ≤ 8 * (m : ℚ) * max 1 V :=
+    calc
+      (8 : ℚ) = 8 * 1 * 1 := by norm_num
+      _ ≤ _ := mul_le_mul (by linarith) (le_max_left _ _) (by norm_num) (by positivity)
+  by_contra! hb
+  rw [show b = 0 by omega] at ok
+  norm_num [rowUnit] at ok
+  have h := (le_div_iff₀ (by linarith : (0 : ℚ) < 8 * (m : ℚ) * max 1 V)).mp ok
+  linarith
+
+/-- J.4. The dyadic lower endpoint, upper endpoint and stopping width
+    are all chosen at the first admissible exponent. -/
+theorem normalization_choices (ε Uu τ : ℚ) (he : 0 < ε) (ht : 0 < τ) :
+    let r := τ * lowerRoot ε ^ 2 / (2 * max 1 Uu)
+    (∀ k, lowerRoot ε ≥ rowUnit k ↔ rowUnit k ≤ ε) ∧
+    (∀ k : ℕ, upperRoot ε Uu ≤ (2 : ℚ)^k ↔ max 2 (ε + Uu^2) ≤ (2 : ℚ)^k) ∧
+    (∀ k, rootTolerance ε Uu τ ≥ rowUnit k ↔ rowUnit k ≤ r) := by
+  intro r
+  have unit (s k : ℕ) : rowUnit k ≤ rowUnit s ↔ s ≤ k := by
+    unfold rowUnit
+    rw [one_div_le_one_div (by positivity) (by positivity), pow_le_pow_iff_right₀ (by norm_num : (1 : ℚ) < 2)]
+  have hr : 0 < r := by unfold r lowerRoot rowUnit; positivity
+  refine ⟨fun k => (unit _ _).trans (dyadicBits_le_iff ε k he), ?_,
+    fun k => (unit _ _).trans (dyadicBits_le_iff r k hr)⟩
+  intro k
+  unfold upperRoot
+  rw [pow_le_pow_iff_right₀ (by norm_num : (1 : ℚ) < 2), guardBits_le_iff]
+
+/-- J.5. The two persistent grids use the least guards at the same
+    prescribed values of d*, Cev and the layer factors. -/
+theorem storage_guards {L : ℕ} (d : ℕ) (C : ℚ) (M : Fin L → ℚ)
+    (hc : 0 < C) (hm : 0 < layerMax M) (g : ℕ) :
+    (noPEGuard d C M ≤ g ↔ 2 * Real.sqrt d * (C : ℝ) * (layerMax M : ℝ) ≤ (2 : ℝ)^g) ∧
+    (peGuard d C M ≤ g ↔ 4 * d * C * layerMax M ≤ (2 : ℚ)^g) :=
+  ⟨noPEGuard_le_iff d C M g hc hm, peGuard_le_iff d C M g⟩
+
+/-- J.6. At one-based position i the executable offset uses the first
+    successful series truncation at the least bit count from (J.12). -/
+theorem geometric_offset (B C : ℚ) (q i : ℕ) (hb : 1 < B) (hc : 0 < C) :
+    let b := peLogBits q i C
+    let R := terms B hb b
+    (∀ k, b ≤ k ↔ rowUnit k ≤ rowUnit q / (2 * C * ((i : ℚ) + 1)^3)) ∧
+    tailBound B R ≤ rowUnit b ∧ (∀ r < R, rowUnit b < tailBound B r) ∧
+    rowOffset B C q i = some (-(((i - 1 : ℕ) : ℚ) * logSeries B R)) := by
+  intro b R
+  obtain ⟨accept, earlier⟩ := terms_spec B hb b
+  refine ⟨fun k => peLogBits_le_iff q i C k hc, accept, earlier, ?_⟩
+  unfold rowOffset
+  rw [certifiedReturn_eq_logApprox B hb, logApprox, dif_pos hb]
+  rfl
+
+#check exponential_precision
+#check normalization_choices
+#check storage_guards
+#check geometric_offset
+#check J4.bisectionFuel_le_iff
+#check J5.vectorBits_le_iff
+#check PEJ6StandardOnlineTrajectory.standard_commonPrefix
+
+#print axioms exponential_precision
+#print axioms normalization_choices
+#print axioms storage_guards
+#print axioms geometric_offset
+#print axioms J4.bisectionFuel_le_iff
+#print axioms J5.vectorBits_le_iff
+#print axioms PEJ6StandardOnlineTrajectory.standard_commonPrefix
+
+end CoconutDecember.Evaluator

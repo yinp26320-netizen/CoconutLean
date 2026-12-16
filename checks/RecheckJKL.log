@@ -1662,3 +1662,36 @@ CoconutDecember.FirstBeta.handoff_loading {d L : ℕ} {net : Fin L → I4.LayerW
 'CoconutDecember.FirstBeta.loading_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CoconutDecember.FirstBeta.worst_case_loading' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CoconutDecember.FirstBeta.handoff_loading' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoconutDecember.Evaluator.exponential_precision (m : ℕ) (τ V : ℚ) (hm : 0 < m) (hτ : 0 < τ) (hmax : τ ≤ 1) :
+  have b := exponentialBits m τ V;
+  1 ≤ b ∧ rowUnit b ≤ τ / (8 * ↑m * max 1 V) ∧ ∀ k < b, τ / (8 * ↑m * max 1 V) < rowUnit k
+CoconutDecember.Evaluator.normalization_choices (ε Uu τ : ℚ) (he : 0 < ε) (ht : 0 < τ) :
+  have r := τ * lowerRoot ε ^ 2 / (2 * max 1 Uu);
+  (∀ (k : ℕ), lowerRoot ε ≥ rowUnit k ↔ rowUnit k ≤ ε) ∧
+    (∀ (k : ℕ), upperRoot ε Uu ≤ 2 ^ k ↔ max 2 (ε + Uu ^ 2) ≤ 2 ^ k) ∧
+      ∀ (k : ℕ), rootTolerance ε Uu τ ≥ rowUnit k ↔ rowUnit k ≤ r
+CoconutDecember.Evaluator.storage_guards {L : ℕ} (d : ℕ) (C : ℚ) (M : Fin L → ℚ) (hc : 0 < C) (hm : 0 < layerMax M)
+  (g : ℕ) :
+  (noPEGuard d C M ≤ g ↔ 2 * √↑d * ↑C * ↑(layerMax M) ≤ 2 ^ g) ∧ (peGuard d C M ≤ g ↔ 4 * ↑d * C * layerMax M ≤ 2 ^ g)
+CoconutDecember.Evaluator.geometric_offset (B C : ℚ) (q i : ℕ) (hb : 1 < B) (hc : 0 < C) :
+  have b := peLogBits q i C;
+  have R := terms B hb b;
+  (∀ (k : ℕ), b ≤ k ↔ rowUnit k ≤ rowUnit q / (2 * C * (↑i + 1) ^ 3)) ∧
+    tailBound B R ≤ rowUnit b ∧
+      (∀ r < R, rowUnit b < tailBound B r) ∧ rowOffset B C q i = some (-(↑(i - 1) * logSeries B R))
+CoconutDecember.J4.bisectionFuel_le_iff (δ L U : ℚ) (n : ℕ) (hδ : 0 < δ) : bisectionFuel δ L U ≤ n ↔ (U - L) / 2 ^ n ≤ δ
+CoconutDecember.J5.vectorBits_le_iff (d : ℕ) (τ : ℚ) (s : ℕ) (hτ : 0 < τ) : vectorBits d τ ≤ s ↔ √↑d / 2 ^ s ≤ ↑τ / 2
+CoconutDecember.PEJ6StandardOnlineTrajectory.standard_commonPrefix {d L vocab : ℕ} {net : Fin L → I4.LayerWeights d}
+  (model : PEJ6StandardOnlineTrajectory.StandardModel net vocab) (B : ℚ) (hB : 1 < B) (J K t : ℕ) (hJ : t ≤ J)
+  (hK : t ≤ K) :
+  PEJ6StandardOnlineTrajectory.observeStandard model B hB J t hJ =
+    PEJ6StandardOnlineTrajectory.observeStandard model B hB K t hK
+'CoconutDecember.Evaluator.exponential_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.Evaluator.normalization_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.Evaluator.storage_guards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.Evaluator.geometric_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.J4.bisectionFuel_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.J5.vectorBits_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoconutDecember.PEJ6StandardOnlineTrajectory.standard_commonPrefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
