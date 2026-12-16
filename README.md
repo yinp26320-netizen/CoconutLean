@@ -1,6 +1,6 @@
 # CoconutLean
 
-Lean 4 formalization of the seven main results of *Turing Completeness and Characterizing P with Chain of Continuous Thought Softmax Transformers* by Peng Yin and Xiao-Shan Gao.
+Lean 4 formalization of the seven main results of *Turing Equivalence and Characterizing P with Chain of Continuous Thought Softmax Transformers* by Peng Yin and Xiao-Shan Gao.
 
 **Version note.** This formalization incorporates minor revisions to the bounds on numerical precision and the number of feedback steps reported in the [arXiv version](https://arxiv.org/abs/2612.05083). These revisions do not affect the main conclusions.
 
