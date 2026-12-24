@@ -3,7 +3,7 @@ import FirstLogLower
 /-!
 # §6.3, FIRST at arbitrary logarithmic precision, and the cost of loading
 
-145 pages, e882d36c, pp.9–10,25–26,132,135–136. This file specializes
+146-page manuscript, pp. 9–10, 29, 133–135, 145–146. This file specializes
 the same J.5 machine as FirstLogRun to a general NoPE precision function.
 Row and per-layer proofs follow FirstLogRun and FirstLogLower (ba82925f).
 The weighted estimate here pays a uniform allowance for every birth,
@@ -959,7 +959,7 @@ private theorem gap_barrier {A C gap : ℝ} (hA : 1 ≤ A) (hC : 0 < C) (hg : 0 
 
 variable [NeZero d]
 
-/-- The p.26 lower bound applies to any deadline, including none. There
+/-- The lower bound on p. 29 applies to any deadline, including none. There
 is no premise about a successful run, radii, guard bits or layer errors. -/
 theorem first_lower (v : D.dec.Valid) {deadline : Option (ℕ → ℕ)}
     (recog : D.Recognizes deadline) :

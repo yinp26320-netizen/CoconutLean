@@ -43,7 +43,7 @@
       ]
     },
     "FirstLogRun": {
-      "source_sha256": "25487b2c97783a95268513eb73a0d5580a1fc9fac9a1a9f9bd60fbc7b7cf27e6",
+      "source_sha256": "44fd639b7bad793d07a3b588b82ef62fce54ff03ad513a3a588b541d6486498a",
       "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "exit": 0,
       "reports": 0,
@@ -57,7 +57,7 @@
       "axioms": []
     },
     "FirstLogLower": {
-      "source_sha256": "aa3c645343b19f3556597c7cd4c8de3193a15e930dba52626f945b7b479cf1e8",
+      "source_sha256": "cb008e393774b0ea90d421401b60c07764938af02015c5660272d938c6e317ee",
       "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "exit": 0,
       "reports": 0,
@@ -71,14 +71,14 @@
       "axioms": []
     },
     "FirstBetaLower": {
-      "source_sha256": "04824b3b614b0c700006fd7e7418aa565a45a0fd255d622dbf4e3939a1ae0608",
+      "source_sha256": "5c51deae1cf94d5f0927cc4a932610a4fb0d8fbf230669bd5379d04c0afa7401",
       "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "exit": 0,
       "reports": 0,
       "axioms": []
     },
     "RecheckJKL": {
-      "source_sha256": "7d7e6d1a2fa61ab4b7c09ea00300228507df2c33897229c48366fb8fb1706326",
+      "source_sha256": "7624a9c51cc24a1fec91fcbcf26bcb1669edeae89049a1eff3c5b7b4e0e86b0e",
       "log_sha256": "72f992a97dba757887e9fa2496eb6a6dfea5ad2e7b19283efd08f715628fa48e",
       "exit": 0,
       "reports": 137,
@@ -89,8 +89,19 @@
       ]
     },
     "StatementAudit142": {
-      "source_sha256": "542ee05d0bb2c54d05d2d7caae4c71103d0b836f50d1db14dd0d5a2162e234b0",
+      "source_sha256": "9720bf9348e0b9eee139256e1a4dd7cc8fcbc619203a7fd1d2c3dacef628dec8",
       "log_sha256": "05ce77c00d8b7cb11905afacc3d5688f1a72a1fa590955511f550d6d9303797a",
+      "exit": 0,
+      "reports": 7,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Revision16Check": {
+      "source_sha256": "124f670aeed6c3a84934e1535e3c4d7006786350989d9daead125fa9784201bc",
+      "log_sha256": "7817ee5de92fba2c4a1864fce65b3709eafac93db2db222b9048e7b9240906ee",
       "exit": 0,
       "reports": 7,
       "axioms": [
@@ -100,23 +111,36 @@
       ]
     }
   },
-  "modules_index_sha256": "427970277fed5c3011ac7c03d688ac050b174f7112f9a39873843faafd181b5d",
-  "manuscript_sha256": "5197f740fb597dbe7348d8ac2903cc5f838d9e6805f8bbf999af611c0fa4c8c6",
-  "mode": "Rechecked both paper entries with compiled dependencies. Retained the eight unchanged prerequisite reports.",
+  "modules_index_sha256": "7b977ef42b534cf1406288f9e13e66f1334adae7fbeebc087561a9984ea8029a",
+  "manuscript_sha256": "1da9f0b9ae83a3e26f9420d51dcb483962f44a1636b599092f829ff074d3c0fd",
+  "mode": "Rechecked eight paper modules and three verification entries with previously compiled dependencies.",
   "mathlib": "9c0c555bde5a8277cd36dc4dc6dfe2a5a77a2b11",
-  "manuscript_pages": 143,
+  "manuscript_pages": 146,
   "manuscript_title": "Turing Completeness and Characterizing P with Chain of Continuous Thought Softmax Transformers",
   "main_result_pages": {
-    "T1": 14,
-    "T2": 14,
-    "T3": 16,
-    "T4": 16,
-    "T5": 26,
-    "C6": 27,
-    "T7": 27
+    "T1": 15,
+    "T2": 15,
+    "T3": 17,
+    "T4": 18,
+    "T5": 27,
+    "C6": 28,
+    "T7": 29
+  },
+  "main_result_end_pages": {
+    "T5": 28
   },
   "rechecked_modules": [
+    "VerifyNoPEFinal",
+    "VerifyNoPEUnified433",
+    "VerifyMainPE",
+    "FirstLogRun",
+    "FirstLogGeometric",
+    "FirstLogLower",
+    "FirstLogNoPE",
+    "FirstBetaLower",
     "RecheckJKL",
-    "StatementAudit142"
-  ]
+    "StatementAudit142",
+    "Revision16Check"
+  ],
+  "release": "v1.2.0"
 }

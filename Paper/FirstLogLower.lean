@@ -4,7 +4,7 @@ import Coconut.T7FirstLower
 /-!
 # Theorem 7 at the logarithmic precision, NoPE lower bound
 
-e882d36c, pp.25–26,131–136. We reuse the analytic attention estimate
+146-page manuscript, pp. 29, 131–135, 145–146. We reuse the analytic attention estimate
 and logarithmic barrier of T7FirstLower (b7984d67) and adapt its
 weighted induction to the J.5 evaluator. Every old entry in the local
 comparison is the stored entry from its own birth. The current entry
@@ -531,7 +531,7 @@ theorem stored_separation (v : D.Valid) (no : D.pe = false) (pos : 0 < L) :
   push_cast
   linarith
 
-/-- The p.26 lower bound applies to any deadline, including none. There
+/-- The lower bound on p. 29 applies to any deadline, including none. There
 is no premise about a successful run, radii, guard bits or layer errors. -/
 theorem first_lower (v : D.Valid) (no : D.pe = false) {deadline : Option (ℕ → ℕ)}
     (recog : D.Recognizes deadline) :

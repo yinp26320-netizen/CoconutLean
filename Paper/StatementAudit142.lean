@@ -1,7 +1,7 @@
 import RecheckJKL
 
-/- Main results of the 143-page manuscript (PDF SHA-256
-   5197f740fb597dbe7348d8ac2903cc5f838d9e6805f8bbf999af611c0fa4c8c6).
+/- Main results of the 146-page manuscript (PDF SHA-256
+   1da9f0b9ae83a3e26f9420d51dcb483962f44a1636b599092f829ff074d3c0fd).
    The module and namespace retain their original names for compatibility.
    See RecheckJKL for the numerical choices in Appendices I and J. -/
 namespace CoconutDecember.StatementAudit142
