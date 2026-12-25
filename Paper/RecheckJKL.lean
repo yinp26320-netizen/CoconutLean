@@ -505,7 +505,7 @@ open CoconutDecember
 #print axioms FirstBeta.worst_case_loading
 #print axioms FirstBeta.handoff_loading
 
-/- Numerical choices in the 146-page manuscript, Appendix J (pp. 131–138).
+/- Numerical choices in the 147-page manuscript, Appendix J (pp. 132–139).
    These statements refer to the evaluator used by the main results. -/
 namespace CoconutDecember.Evaluator
 

@@ -43,7 +43,7 @@
       ]
     },
     "FirstLogRun": {
-      "source_sha256": "44fd639b7bad793d07a3b588b82ef62fce54ff03ad513a3a588b541d6486498a",
+      "source_sha256": "8e8b9a94d8c0e09d01591d2fc203a3956cfa10fd09065ff707293c832b61de25",
       "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "exit": 0,
       "reports": 0,
@@ -57,7 +57,7 @@
       "axioms": []
     },
     "FirstLogLower": {
-      "source_sha256": "cb008e393774b0ea90d421401b60c07764938af02015c5660272d938c6e317ee",
+      "source_sha256": "3c9f89413c36ba6d33fdf69e96b696a062c991400c8e680e4c2931053878668c",
       "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "exit": 0,
       "reports": 0,
@@ -71,14 +71,14 @@
       "axioms": []
     },
     "FirstBetaLower": {
-      "source_sha256": "5c51deae1cf94d5f0927cc4a932610a4fb0d8fbf230669bd5379d04c0afa7401",
+      "source_sha256": "22ce4c33464bf8c741b7c968d95386065e9b7458312a2f9cf9fe53f0545e82be",
       "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "exit": 0,
       "reports": 0,
       "axioms": []
     },
     "RecheckJKL": {
-      "source_sha256": "7624a9c51cc24a1fec91fcbcf26bcb1669edeae89049a1eff3c5b7b4e0e86b0e",
+      "source_sha256": "9cf35c3b3dea0dd19a5649e982d24e977c35ad2249cf672515492e30868e0c4b",
       "log_sha256": "72f992a97dba757887e9fa2496eb6a6dfea5ad2e7b19283efd08f715628fa48e",
       "exit": 0,
       "reports": 137,
@@ -89,7 +89,7 @@
       ]
     },
     "StatementAudit142": {
-      "source_sha256": "9720bf9348e0b9eee139256e1a4dd7cc8fcbc619203a7fd1d2c3dacef628dec8",
+      "source_sha256": "bed66eebf3dba3ca1cda979ca7feeddcde3e41a6a37e2e266f64c58eeaf7a0b0",
       "log_sha256": "05ce77c00d8b7cb11905afacc3d5688f1a72a1fa590955511f550d6d9303797a",
       "exit": 0,
       "reports": 7,
@@ -100,7 +100,7 @@
       ]
     },
     "Revision16Check": {
-      "source_sha256": "124f670aeed6c3a84934e1535e3c4d7006786350989d9daead125fa9784201bc",
+      "source_sha256": "5c0c447bd7d4a01f3a416dad3a02c771ee8cd4663e1ffa1ad8d9ef976102109e",
       "log_sha256": "7817ee5de92fba2c4a1864fce65b3709eafac93db2db222b9048e7b9240906ee",
       "exit": 0,
       "reports": 7,
@@ -109,25 +109,36 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "Revision19Check": {
+      "source_sha256": "43d98efad7c2a269d625757e646b89c90c0fac85aba9ed44f5f5eac48852371a",
+      "log_sha256": "b0cf31c36717a32cbf22117169ef2051979b99308d23bb6b2eadad7364c1b596",
+      "exit": 0,
+      "reports": 11,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     }
   },
-  "modules_index_sha256": "7b977ef42b534cf1406288f9e13e66f1334adae7fbeebc087561a9984ea8029a",
-  "manuscript_sha256": "1da9f0b9ae83a3e26f9420d51dcb483962f44a1636b599092f829ff074d3c0fd",
-  "mode": "Rechecked eight paper modules and three verification entries with previously compiled dependencies.",
+  "modules_index_sha256": "232287c9dff0102ae2818188c65e4c11e31384445c162fced35eb7641edfe360",
+  "manuscript_sha256": "5b645661749b3f75e36e304ceb401936915d494cafc8b458555d4d737e2172e8",
+  "mode": "Recompiled nine paper modules and three verification entries with previously compiled dependencies.",
   "mathlib": "9c0c555bde5a8277cd36dc4dc6dfe2a5a77a2b11",
-  "manuscript_pages": 146,
+  "manuscript_pages": 147,
   "manuscript_title": "Turing Completeness and Characterizing P with Chain of Continuous Thought Softmax Transformers",
   "main_result_pages": {
     "T1": 15,
     "T2": 15,
-    "T3": 17,
+    "T3": 18,
     "T4": 18,
-    "T5": 27,
-    "C6": 28,
+    "T5": 28,
+    "C6": 29,
     "T7": 29
   },
   "main_result_end_pages": {
-    "T5": 28
+    "T2": 16
   },
   "rechecked_modules": [
     "VerifyNoPEFinal",
@@ -140,7 +151,15 @@
     "FirstBetaLower",
     "RecheckJKL",
     "StatementAudit142",
-    "Revision16Check"
+    "Revision16Check",
+    "Revision19Check"
   ],
-  "release": "v1.2.0"
+  "release": "v1.3.0",
+  "kernel_replay": {
+    "program": "checks/Replay.lean",
+    "modules": 647,
+    "declarations": 123830,
+    "exit": 0,
+    "scope": "Lean.Environment.replay on project declarations, excluding unsafe and partial compiler helpers. External dependencies were preloaded."
+  }
 }

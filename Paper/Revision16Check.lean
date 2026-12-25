@@ -1,6 +1,7 @@
 import StatementAudit142
 
-/- Checks for the 146-page manuscript, equation (2.6), Lemma 2, and Theorems 3 and 5. -/
+/- Checks introduced in v1.2.0 for (2.6), Lemma 2, and Theorems 3 and 5.
+   In the 147-page manuscript see pp. 10, 18 and 26–28. -/
 namespace CoconutDecember.Revision16Check
 open Coconut PEJ5WindowMachineTime T5UniformSingleTape PET2Polytime
 set_option maxRecDepth 40000

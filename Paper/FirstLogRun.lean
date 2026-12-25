@@ -3,7 +3,7 @@ import PET7FirstEOS
 /-!
 # The supplementary FIRST precision on the J.5 row machine
 
-146-page manuscript, pp. 29, 131–138, 142–146. The argument of `rowPrecision`
+147-page manuscript, pp. 30, 132–139, 143–147. The argument of `rowPrecision`
 at exponent zero passes the prescribed number of bits unchanged. Neither
 a tunable coefficient nor an observation horizon enters the state recursion.
 The prefix argument follows PEJ6StandardOnlineTrajectory (b80d9d4d)

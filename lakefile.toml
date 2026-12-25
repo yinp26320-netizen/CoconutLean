@@ -693,4 +693,5 @@ roots = [
   "RecheckJKL",
   "StatementAudit142",
   "Revision16Check",
+  "Revision19Check",
 ]

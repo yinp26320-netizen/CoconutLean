@@ -4,7 +4,7 @@ import Coconut.T7FirstLower
 /-!
 # Theorem 7 at the logarithmic precision, NoPE lower bound
 
-146-page manuscript, pp. 29, 131–135, 145–146. We reuse the analytic attention estimate
+147-page manuscript, pp. 29–30, 132–136, 146–147. We reuse the analytic attention estimate
 and logarithmic barrier of T7FirstLower (b7984d67) and adapt its
 weighted induction to the J.5 evaluator. Every old entry in the local
 comparison is the stored entry from its own birth. The current entry

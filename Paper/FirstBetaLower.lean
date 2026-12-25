@@ -3,7 +3,7 @@ import FirstLogLower
 /-!
 # §6.3, FIRST at arbitrary logarithmic precision, and the cost of loading
 
-146-page manuscript, pp. 9–10, 29, 133–135, 145–146. This file specializes
+147-page manuscript, pp. 9–10, 29–30, 134–136, 146–147. This file specializes
 the same J.5 machine as FirstLogRun to a general NoPE precision function.
 Row and per-layer proofs follow FirstLogRun and FirstLogLower (ba82925f).
 The weighted estimate here pays a uniform allowance for every birth,

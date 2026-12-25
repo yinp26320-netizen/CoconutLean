@@ -1,4 +1,4 @@
-"""Verify the source release and optionally run the three paper checks in Lean."""
+"""Verify the source release and optionally run the four paper checks in Lean."""
 import argparse
 import csv
 import hashlib
@@ -16,6 +16,10 @@ NAMES = ("T1", "T2", "T3", "T4", "T5", "C6", "T7")
 REVISION_PREFIX = "CoconutDecember.Revision16Check."
 REVISION_NAMES = ("precision", "bound_eq", "finiteWindow", "inclusive",
                   "eosThreshold", "ofTrace", "uniformBudget")
+CURRENT_PREFIX = "CoconutDecember.Revision19Check."
+CURRENT_NAMES = ("compiledPass", "feedbackIteration", "geometricSize", "polynomialEnvelope",
+                 "fixedNoPE", "replayTime", "windowSearch", "geometricEOS", "logDeadline",
+                 "deadlineLower", "noBoundedDeadline")
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -40,6 +44,10 @@ def check_reports(raw):
 
 def check_revision(raw):
     check_named(raw, REVISION_PREFIX, REVISION_NAMES)
+
+
+def check_current(raw):
+    check_named(raw, CURRENT_PREFIX, CURRENT_NAMES)
 
 
 EVALUATOR = (
@@ -70,13 +78,23 @@ def digest(path):
 def check_provenance(hashes, modules, paper, config):
     record = json.loads((ROOT / "checks/results.json").read_text(encoding="utf-8"))
     require(record["modules_index_sha256"] == hashes["MODULES.tsv"], "Module index mismatch")
-    require(record["manuscript_pages"] == 146 and record["release"] == "v1.2.0",
+    require(record["manuscript_pages"] == 147 and record["release"] == "v1.3.0",
             "Wrong manuscript or release")
+    require(record["main_result_pages"] == dict(T1=15, T2=15, T3=18, T4=18, T5=28, C6=29, T7=29)
+            and record["main_result_end_pages"] == {"T2": 16}, "Wrong manuscript page map")
+    manifest = json.loads((ROOT / "lake-manifest.json").read_text(encoding="utf-8"))
+    require([p["rev"] for p in manifest["packages"] if p["name"] == "mathlib"] == [record["mathlib"]]
+            == [p["rev"] for p in config["require"] if p["name"] == "mathlib"], "Mathlib pin mismatch")
     require(record["flags"] == config["moreLeanArgs"], "Lean flags differ from the build settings")
     require(set(record["runs"]) == set(record["rechecked_modules"]) ==
             {"VerifyNoPEFinal", "VerifyNoPEUnified433", "VerifyMainPE", "FirstLogRun",
              "FirstLogGeometric", "FirstLogLower", "FirstLogNoPE", "FirstBetaLower",
-             "RecheckJKL", "StatementAudit142", "Revision16Check"}, "Incomplete verification record")
+             "RecheckJKL", "StatementAudit142", "Revision16Check", "Revision19Check"},
+            "Incomplete verification record")
+    replay = record["kernel_replay"]
+    require(replay["modules"] == len(modules) and replay["declarations"] > 0 and replay["exit"] == 0
+            and replay["program"] == "checks/Replay.lean" and replay["program"] in hashes,
+            "Incomplete kernel replay record")
     fingerprint = record["manuscript_sha256"]
     require(fingerprint in (ROOT / modules["StatementAudit142"]).read_text(encoding="utf-8"),
             "Manuscript hash disagrees with the Lean entry point")
@@ -92,7 +110,12 @@ def check_provenance(hashes, modules, paper, config):
         require(hashes.get(report, hashlib.sha256(b"").hexdigest()) == run["log_sha256"],
                 "Log checksum mismatch for " + name)
         output = (ROOT / report).read_text(encoding="utf-8") if report in hashes else ""
-        require(output.count("depends on axioms:") == run["reports"], "Report count mismatch for " + name)
+        groups = re.findall(r"depends on axioms:\s*\[([^\]]*)\]", output)
+        axioms = {a.strip() for group in groups for a in group.split(",")}
+        require(len(groups) == output.count("depends on axioms:") == run["reports"],
+                "Report count mismatch for " + name)
+        require(axioms <= STANDARD and sorted(axioms) == run["axioms"]
+                and "error:" not in output and "sorryAx" not in output, "Bad Lean output for " + name)
 
 
 def check_files(paper):
@@ -103,11 +126,11 @@ def check_files(paper):
         require(p.is_relative_to(ROOT) and name not in hashes, "Invalid path in manifest")
         require(digest(p) == expected, "Hash mismatch in " + name)
         hashes[name] = expected
-    require(len(hashes) == 676, "Incomplete source manifest")
+    require(len(hashes) == 679, "Incomplete source manifest")
     with (ROOT / "MODULES.tsv").open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
     modules = {row["module"]: row["source"] for row in rows}
-    require(len(rows) == len(modules) == 646, "Wrong number of modules")
+    require(len(rows) == len(modules) == 647, "Wrong number of modules")
     for row in rows:
         require(hashes.get(row["source"]) == row["source_sha256"], row["module"])
     config = tomllib.loads((ROOT / "lakefile.toml").read_text(encoding="utf-8"))
@@ -119,9 +142,10 @@ def check_files(paper):
     check_supplement((ROOT / "checks/RecheckJKL.log").read_text(encoding="utf-8"))
     check_reports((ROOT / "checks/StatementAudit142.log").read_text(encoding="utf-8"))
     check_revision((ROOT / "checks/Revision16Check.log").read_text(encoding="utf-8"))
+    check_current((ROOT / "checks/Revision19Check.log").read_text(encoding="utf-8"))
     print(f"Verified {len(hashes)} checksums and {len(rows)} Lean modules. "
           "Axiom reports verified for 7 main results, 137 supplementary checks "
-          "and 7 revision checks.", flush=True)
+          "and 18 revision checks (7 + 11).", flush=True)
     return config["moreLeanArgs"]
 
 
@@ -138,16 +162,17 @@ def recheck(flags, entry, validate):
     if entry == "RecheckJKL":
         print("Lean checked the supplementary declarations, including the Appendix J rules.", flush=True)
         return
-    prefix = REVISION_PREFIX if entry == "Revision16Check" else PREFIX
+    prefix = {"StatementAudit142": PREFIX, "Revision16Check": REVISION_PREFIX,
+              "Revision19Check": CURRENT_PREFIX}[entry]
     for line in raw.splitlines():
         if line.startswith("'" + prefix) and "depends on axioms" in line:
             print(line)
-    print(f"Lean checked all seven declarations in {entry}.")
+    print(f"Lean checked all {raw.count('depends on axioms:')} declarations in {entry}.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--recheck", action="store_true", help="Run all three paper checks after lake build")
+    parser.add_argument("--recheck", action="store_true", help="Run all four paper checks after lake build")
     parser.add_argument("--paper", type=Path, help="Check a local manuscript PDF against the release hash")
     args = parser.parse_args()
     try:
@@ -156,5 +181,6 @@ if __name__ == "__main__":
             recheck(flags, "RecheckJKL", check_supplement)
             recheck(flags, "StatementAudit142", check_reports)
             recheck(flags, "Revision16Check", check_revision)
+            recheck(flags, "Revision19Check", check_current)
     except (ValueError, OSError, KeyError) as err:
         sys.exit("Verification failed: " + str(err))
